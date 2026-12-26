@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="author" content="MagicGlassChan">
+<title>IPCalcDuo</title>
+<style>
+:root{
+  --bg:#0B1220; --card:#121B2D; --card2:#0F1726; --line:#223049;
+  --txt:#E6EDF7; --dim:#8CA0BC; --dim2:#5B6E8C;
+  --cyan:#22D3EE; --blue:#60A5FA; --violet:#A78BFA;
+  --green:#34D399; --amber:#FBBF24; --red:#F87171; --pink:#F472B6;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 30px}
+
+/* ---------- 顶栏 ---------- */
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0E7490,#22D3EE);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#06202A;letter-spacing:.5px;flex:none}
+header h1{font-size:19px;font-weight:700}
+header .ver{font-size:11px;color:var(--dim2);margin-left:auto;flex:none}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px}
+.card h2{font-size:14px;color:var(--dim);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.card h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:none}
+.card h2 .right{margin-left:auto;font-size:11px;color:var(--dim2);font-weight:400}
+
+/* ---------- 输入 ---------- */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+.field label b{color:var(--cyan);font-weight:600}
+input[type=text]{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:11px;color:var(--txt);font-size:17px;padding:12px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;outline:none;transition:border-color .15s}
+input[type=text]:focus{border-color:var(--cyan)}
+input.err{border-color:var(--red) !important}
+.hint{font-size:11px;color:var(--dim2);margin-top:5px;min-height:14px}
+.hint.err{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:5px 10px;cursor:pointer;transition:all .12s}
+.chip:active{transform:scale(.94)}
+.chip.on{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
+
+/* ---------- 结果 ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;cursor:pointer;transition:border-color .12s}
+.item:active{border-color:var(--cyan)}
+.item .k{font-size:11px;color:var(--dim2);margin-bottom:4px}
+.item .v{font-size:14px;font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;line-height:1.35}
+.item .v.c{color:var(--cyan)} .item .v.g{color:var(--green)} .item .v.b{color:var(--blue)} .item .v.a{color:var(--amber)} .item .v.p{color:var(--pink)} .item .v.v{color:var(--violet)}
+.item .sub{font-size:10.5px;color:var(--dim2);margin-top:3px}
+.item.wide{grid-column:span 2}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.badge{font-size:11.5px;padding:5px 11px;border-radius:999px;border:1px solid;font-weight:600}
+.badge.g{color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.badge.a{color:var(--amber);border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.badge.r{color:var(--red);border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.badge.b{color:var(--blue);border-color:rgba(96,165,250,.45);background:rgba(96,165,250,.08)}
+.badge.v{color:var(--violet);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+
+/* ---------- 二进制 ---------- */
+.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.binrow{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:nowrap;width:max-content}
+.binrow .who{font-size:11px;color:var(--dim2);width:32px;flex:none}
+.binseg{display:inline-flex;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:5px 7px;flex:none}
+.bit{font-size:11px;font-family:ui-monospace,monospace;color:var(--dim)}
+.bit.n{color:var(--cyan);font-weight:700} .bit.h{color:var(--violet)}
+.binseg.sep{margin-right:2px}
+
+/* ---------- 分段条 ---------- */
+.bar{height:22px;border-radius:8px;overflow:hidden;display:flex;margin:10px 0 6px;border:1px solid var(--line)}
+.bar .net{background:linear-gradient(90deg,#0E7490,#22D3EE)}
+.bar .host{background:linear-gradient(90deg,#4C1D95,#8B5CF6)}
+.bar .lbl{position:absolute;font-size:10px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.bar>div{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--dim2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+/* ---------- 分割线/表 ---------- */
+.subtabs{display:flex;gap:8px;margin-bottom:12px}
+.subtab{flex:1;text-align:center;font-size:12.5px;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--dim);cursor:pointer}
+.subtab.on{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08);font-weight:600}
+.numline{display:flex;gap:9px;align-items:flex-end}
+.numline .field{flex:1}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:var(--dim2);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:11px;position:sticky;top:0;background:var(--card)}
+td{padding:8px;border-bottom:1px solid var(--line);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+td:first-child{color:var(--cyan);font-weight:600}
+td.ctr{text-align:center;color:var(--dim2)}
+.scroll{max-height:340px;overflow:auto;border-radius:10px;border:1px solid var(--line)}
+.note{font-size:11px;color:var(--dim2);line-height:1.7;margin-top:10px}
+.note b{color:var(--dim)}
+
+/* ---------- 历史 ---------- */
+.hist-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.hist-item:last-child{border-bottom:none}
+.hist-item .ip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:600;color:var(--blue);flex:1}
+.hist-item .t{font-size:11px;color:var(--dim2);flex:none}
+.hist-item .tag{font-size:11px;color:var(--cyan);flex:none;font-family:ui-monospace,monospace}
+.empty{color:var(--dim2);font-size:12.5px;text-align:center;padding:18px 0}
+.btn{display:inline-block;background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:9px;font-size:12px;padding:7px 14px;cursor:pointer;margin-top:10px}
+.btn:active{opacity:.7}
+
+footer{text-align:center;color:var(--dim2);font-size:10.5px;padding:10px 0 4px;line-height:1.8}
+.geo-update{display:inline-block;margin-top:3px;color:var(--dim);cursor:pointer;user-select:none}
+.toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%) translateY(20px);background:#1E2A40;border:1px solid var(--line);color:var(--txt);font-size:13px;padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.seg-switch{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg-switch div{flex:1;text-align:center;font-size:12.5px;padding:8px 0;border-radius:8px;color:var(--dim);cursor:pointer}
+.seg-switch div.on{background:rgba(34,211,238,.12);color:var(--cyan);font-weight:600}
+input[type=number]{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:11px;color:var(--txt);font-size:17px;padding:12px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;outline:none}
+input[type=number]:focus{border-color:var(--cyan)}
+
+/* ---------- 网络诊断 ---------- */
+.diagout{max-height:320px;overflow:auto;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.75;color:var(--txt);white-space:pre-wrap;word-break:break-all}
+.diagout .l{display:block}
+.dl-err{color:var(--red)} .dl-info{color:var(--dim2)} .dl-ok{color:var(--green)} .dl-hop{color:var(--cyan)}
+
+/* ---------- 分页 & 折叠 ---------- */
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:14px;gap:4px}
+.tabs .tab{flex:1;text-align:center;padding:10px 0;border-radius:9px;font-size:14px;color:var(--dim);cursor:pointer;font-weight:600;transition:background .15s,color .15s}
+.tabs .tab.on{background:rgba(34,211,238,.13);color:var(--cyan)}
+.caret{margin-left:8px;font-size:10px;color:var(--dim2);transition:transform .2s;flex:none}
+.collapsible h2{cursor:pointer;user-select:none}
+.collapsible.collapsed .caret{transform:rotate(-90deg)}
+.collapsible.collapsed .cbody{display:none}
+.grpline{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:nowrap;width:max-content}
+.grp{display:inline-flex;flex-direction:column;gap:3px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;flex:none}
+.grp .g16{font-size:12px;font-family:ui-monospace,monospace;font-weight:600;letter-spacing:.5px}
+.grp .gx{font-size:9.5px;color:var(--dim2);text-align:center}
+.grp.n{border-color:rgba(34,211,238,.45)} .grp.n .g16{color:var(--cyan)}
+.grp.h{border-color:rgba(139,92,246,.45)} .grp.h .g16{color:var(--violet)}
+.grp.m .g16{color:var(--txt)}
+.item.cur{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.05)}
+#convGrid .item{text-align:center}
+#convGrid .item .k{font-size:12px;margin-bottom:5px}
+#convGrid .item .v{font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">IP</div>
+  <h1>IPCalcDuo</h1>
+  <div class="ver">IPv4·IPv6·工具 · v1.9.0</div>
+</header>
+
+<div class="tabs">
+  <div class="tab on" data-p="v4">IPv4 计算</div>
+  <div class="tab" data-p="v6">IPv6 计算</div>
+  <div class="tab" data-p="tools">小工具</div>
+</div>
+
+<div id="pageV4">
+
+<!-- ═══════════ 输入（IPv4） ═══════════ -->
+<div class="card">
+  <h2><span class="dot"></span>地址输入<span class="right">点击任意结果可复制</span></h2>
+  <div class="field">
+    <label>IP 地址 <b>（可直接输入 192.168.1.1/24）</b></label>
+    <input type="text" id="ip" placeholder="192.168.1.100" autocomplete="off" spellcheck="false">
+    <div class="hint" id="ipHint"></div>
+  </div>
+  <div class="field">
+    <label>子网掩码 <b>（CIDR 位数 或 点分十进制）</b></label>
+    <input type="text" id="mask" placeholder="24" autocomplete="off" spellcheck="false">
+    <div class="hint" id="maskHint"></div>
+    <div class="chips" id="maskChips"></div>
+  </div>
+  <div class="chips" id="presets">
+    <span style="font-size:11px;color:var(--dim2);align-self:center;margin-right:2px">示例</span>
+  </div>
+</div>
+
+<!-- ═══════════ 计算结果 ═══════════ -->
+<div class="card" id="resCard" style="display:none">
+  <h2><span class="dot" style="background:var(--green)"></span>计算结果</h2>
+
+  <div class="bar"><div id="barNet" class="net">网络位</div><div id="barHost" class="host">主机位</div></div>
+  <div class="legend"><span><i style="background:#22D3EE"></i>网络位 <span id="netBits"></span></span><span><i style="background:#8B5CF6"></i>主机位 <span id="hostBits"></span></span></div>
+
+  <div style="height:13px"></div>
+  <div class="grid" id="grid"></div>
+  <div class="badges" id="badges"></div>
+
+  <div style="height:16px"></div>
+  <h2 style="margin-top:4px"><span class="dot" style="background:var(--violet)"></span>二进制视图</h2>
+  <div id="binView"></div>
+</div>
+
+<!-- ═══════════ 子网划分（默认收起，点击标题展开） ═══════════ -->
+<div class="card collapsible collapsed" id="subnetCard">
+  <h2 id="subnetHead"><span class="dot" style="background:var(--blue)"></span>子网划分<span class="right" id="subnetSrc"></span><span class="caret">▼</span></h2>
+  <div class="cbody">
+  <div class="seg-switch" id="modeSwitch">
+    <div class="on" data-m="subnets">按子网数</div>
+    <div data-m="hosts">按主机数</div>
+  </div>
+  <div class="numline">
+    <div class="field" id="nField">
+      <label>需要划分的子网数量 <b id="nHint"></b></label>
+      <input type="number" id="n" value="4" min="1">
+    </div>
+  </div>
+  <div id="subnetErr" class="hint err"></div>
+  <div id="subnetOut" style="display:none">
+    <div class="grid" id="subnetInfo" style="margin-bottom:12px"></div>
+    <div class="scroll"><table id="subnetTable"></table></div>
+    <div class="note" id="subnetNote"></div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════ 历史记录（IPv4） ═══════════ -->
+<div class="card">
+  <h2><span class="dot" style="background:var(--amber)"></span>历史记录<span class="right">点击可回填 · 最近 10 条</span></h2>
+  <div id="hist"></div>
+  <button class="btn" id="clearHist">清空历史</button>
+</div>
+</div><!-- /pageV4 -->
+
+<div id="pageV6" style="display:none">
+
+<!-- ═══════════ 输入（IPv6） ═══════════ -->
+<div class="card">
+  <h2><span class="dot"></span>地址输入<span class="right">点击任意结果可复制</span></h2>
+  <div class="field">
+    <label>IPv6 地址 <b>（支持 :: 压缩、内嵌 IPv4，可带 /前缀，省略默认 /64）</b></label>
+    <input type="text" id="ip6" placeholder="2001:db8::1/64" autocomplete="off" spellcheck="false">
+    <div class="hint" id="ip6Hint"></div>
+    <div class="chips" id="pfxChips"></div>
+  </div>
+  <div class="chips" id="presets6"><span style="font-size:11px;color:var(--dim2);align-self:center;margin-right:2px">示例</span></div>
+</div>
+
+<!-- ═══════════ IPv6 结果 ═══════════ -->
+<div class="card" id="res6Card" style="display:none">
+  <h2><span class="dot" style="background:var(--green)"></span>计算结果</h2>
+  <div class="bar"><div id="barNet6" class="net">网络位</div><div id="barHost6" class="host">主机位</div></div>
+  <div class="legend"><span><i style="background:#22D3EE"></i>网络位 <span id="netBits6"></span></span><span><i style="background:#8B5CF6"></i>主机位 <span id="hostBits6"></span></span></div>
+  <div style="height:13px"></div>
+  <div class="grid" id="grid6"></div>
+  <div class="badges" id="badges6"></div>
+</div>
+
+<!-- ═══════════ IPv6 分组视图 ═══════════ -->
+<div class="card" id="grpCard" style="display:none">
+  <h2><span class="dot" style="background:var(--violet)"></span>分组视图<span class="right">8 组 × 16 位（十六进制）</span></h2>
+  <div id="grpView"></div>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:var(--amber)"></span>历史记录<span class="right">点击可回填 · 最近 10 条</span></h2>
+  <div id="hist6"></div>
+  <button class="btn" id="clearHist6">清空历史</button>
+</div>
+
+</div><!-- /pageV6 -->
+
+<div id="pageTools" style="display:none">
+
+<div class="seg-switch" id="toolSwitch" style="margin-bottom:14px">
+  <div class="on" data-t="conv">单位换算</div>
+  <div data-t="mac">MAC 查询</div>
+  <div data-t="diag">网络诊断</div>
+</div>
+
+<div id="toolConv">
+
+<!-- ═══════════ 速率换算 ═══════════ -->
+<div class="card">
+  <h2><span class="dot" style="background:var(--pink)"></span>速率换算<span class="right">点击任意结果可复制</span></h2>
+  <div class="field">
+    <label>数值</label>
+    <input type="number" id="convVal" value="100" min="0">
+    <div class="hint" id="convHint"></div>
+  </div>
+  <div class="field" style="margin-bottom:0">
+    <label>单位 <b>（大写 B 为字节，小写 b 为比特，1 Byte = 8 bit）</b></label>
+    <div class="chips" id="unitChips"></div>
+  </div>
+</div>
+
+<!-- ═══════════ 换算结果 ═══════════ -->
+<div class="card" id="convRes" style="display:none">
+  <h2><span class="dot" style="background:var(--green)"></span>换算结果</h2>
+  <div class="grid" id="convGrid"></div>
+  <div class="note" id="convNote"></div>
+</div>
+
+<div class="card">
+  <h2><span class="dot" style="background:var(--amber)"></span>历史记录<span class="right">点击可回填 · 最近 10 条</span></h2>
+  <div id="histC"></div>
+  <button class="btn" id="clearHistC">清空历史</button>
+</div>
+
+</div><!-- /toolConv -->
+
+<div id="toolMac" style="display:none">
+
+<!-- ═══════════ MAC 查询 ═══════════ -->
+<div class="card">
+  <h2><span class="dot" style="background:var(--pink)"></span>MAC 查询<span class="right">厂商 · 格式 · 属性</span></h2>
+  <div class="field" style="margin-bottom:0">
+    <label>MAC 地址 <b>（支持冒号、连字符、点分或无分隔；6～12 位可查厂商，完整 12 位可看格式/属性）</b></label>
+    <input type="text" id="mac" placeholder="aa:bb:cc:dd:ee:ff" autocomplete="off" spellcheck="false">
+    <div class="hint" id="macHint"></div>
+  </div>
+  <div id="macRes" style="display:none">
+    <div style="height:12px"></div>
+    <div class="grid" id="macGrid"></div>
+    <div class="badges" id="macBadges"></div>
+  </div>
+  <div id="macHistWrap" style="display:none">
+    <div style="height:10px"></div>
+    <div style="border-top:1px solid var(--line)"></div>
+    <h2 style="margin-top:12px;font-size:13px"><span class="dot" style="background:var(--amber)"></span>历史记录<span class="right" style="font-size:11px">点击回填 · 最近 10 条</span></h2>
+    <div id="histM"></div>
+    <button class="btn" id="clearHistM">清空历史</button>
+  </div>
+</div>
+
+</div><!-- /toolMac -->
+
+<div id="toolDiag" style="display:none">
+
+<!-- ═══════════ 网络诊断 ═══════════ -->
+<div class="card">
+  <h2><span class="dot" style="background:var(--blue)"></span>网络诊断<span class="right">Ping · Tracert</span></h2>
+  <div class="field" style="margin-bottom:8px">
+    <label>目标 <b>（IPv4 地址或域名）</b></label>
+    <input type="text" id="diagTarget" placeholder="例如 114.114.114.114 或 www.baidu.com" autocomplete="off" spellcheck="false">
+    <div class="hint" id="diagHint"></div>
+  </div>
+  <div class="chips">
+    <span class="chip" id="btnPing">Ping ×4</span>
+    <span class="chip" id="btnPingInf">Ping 无限</span>
+    <span class="chip" id="btnTrace">Tracert</span>
+    <span class="chip" id="btnCancel" style="display:none;color:var(--red);border-color:rgba(248,113,113,.5)">取消</span>
+  </div>
+  <div id="diagOutWrap" style="display:none">
+    <div class="diagout" id="diagOut"></div>
+    <div class="note" id="diagStat"></div>
+  </div>
+</div>
+
+</div><!-- /toolDiag -->
+
+</div><!-- /pageTools -->
+
+<footer><span id="footerText">IPCalcDuo v1.9.0 · 作者 MagicGlassChan<br>不主动上传输入或历史；GeoLite 更新仅连接 GitHub，诊断使用系统 DNS 并仅探测输入目标<br>历史记录保存在本机，可能随系统备份或换机迁移<br>This product includes GeoLite Data created by MaxMind, available from https://www.maxmind.com · CC BY-SA 4.0</span><br><span id="geoUpdateStatus" class="geo-update">GeoLite 数据状态读取中…</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════ 核心：IPv4 计算 ═══════════════ */
+const $ = id => document.getElementById(id);
+
+function ipToInt(s){
+  const p = s.trim().split('.');
+  if(p.length !== 4) return null;
+  let v = 0;
+  for(const x of p){
+    if(!/^\d{1,3}$/.test(x)) return null;
+    const n = +x;
+    if(n > 255) return null;
+    v = v * 256 + n;
+  }
+  return v;
+}
+const intToIp = v => [24,16,8,0].map(s => (v >>> s) & 255).join('.');
+const maskOf  = c => c === 0 ? 0 : ((0xFFFFFFFF << (32 - c)) >>> 0);
+function cidrOfMask(s){
+  const v = ipToInt(s);
+  if(v === null) return null;
+  let c = 0, seen0 = false;
+  for(let i = 31; i >= 0; i--){
+    const b = (v >>> i) & 1;
+    if(b === 1){ if(seen0) return null; c++; } else seen0 = true;
+  }
+  return c;
+}
+function parseMask(s){
+  s = (s || '').trim().replace(/^\//,'');
+  if(s === '') return null;
+  if(/^\d{1,2}$/.test(s)){ const c = +s; return (c >= 0 && c <= 32) ? c : null; }
+  return cidrOfMask(s);
+}
+function fmt(n){ return n.toLocaleString('en-US'); }
+
+/* 分类与属性 */
+function classify(ip){
+  const a = (ip >>> 24) & 255;
+  let cls = '';
+  if(a < 128) cls = 'A 类'; else if(a < 192) cls = 'B 类';
+  else if(a < 224) cls = 'C 类'; else if(a < 240) cls = 'D 类'; else cls = 'E 类';
+
+  const nets = [
+    ['255.255.255.255', 32, '受限广播地址','r'],
+    ['0.0.0.0',        8, '本网络段（不可用于主机地址）','r'],
+    ['10.0.0.0',       8, '私网 IPv4（RFC 1918）','g'],
+    ['100.64.0.0',    10, '运营商级 NAT / CGN 共享地址','a'],
+    ['127.0.0.0',      8, '环回地址 Loopback','r'],
+    ['169.254.0.0',   16, '链路本地 / APIPA 自动专用地址','a'],
+    ['172.16.0.0',    12, '私网 IPv4（RFC 1918）','g'],
+    ['192.0.0.0',     24, 'IETF 协议分配段','r'],
+    ['192.0.2.0',     24, '文档示例段 TEST-NET-1','a'],
+    ['192.88.99.0',   24, '6to4 中继（已弃用）','a'],
+    ['192.168.0.0',   16, '私网 IPv4（RFC 1918）','g'],
+    ['198.18.0.0',    15, '网络基准测试段','a'],
+    ['198.51.100.0',  24, '文档示例段 TEST-NET-2','a'],
+    ['203.0.113.0',   24, '文档示例段 TEST-NET-3','a'],
+    ['224.0.0.0',      4, '组播地址 Multicast','v'],
+    ['240.0.0.0',      4, '保留段（含 E 类）','r'],
+  ];
+  const badges = [['b', cls]];
+  let matched = false;
+  for(const [net, bits, name, color] of nets){
+    const nv = ipToInt(net);
+    if(nv === null) continue;
+    const m = maskOf(bits);
+    if(((ip & m) >>> 0) === nv){ badges.push([color, name]); matched = true; break; }
+  }
+  if(!matched) badges.push(['g','全局单播（公网地址）']);
+  return badges;
+}
+
+/* ═══════════════ GeoLite2 精简库：IP 归属地 + ASN（离线） ═══════════════ */
+const geoState = {ready: false, loading: false, err: null,
+  ctab: null, ntab: null, atab: null, asnorg: null,
+  dcountry: null, dregion: null, dcity: null, dorg: null};
+
+function b64ToU8(b64){
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+/* 电脑单文件版：zlib 压缩数据 + 标准 DecompressionStream 解压（Firefox 113+/Chrome 80+） */
+function inflateB64(b64){
+  if(typeof DecompressionStream === 'undefined') throw new Error('浏览器过旧，请升级 Firefox/Chrome 后再打开');
+  const u8 = b64ToU8(b64);
+  return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate')))
+    .arrayBuffer().then(ab => new Uint8Array(ab));
+}
+async function loadAsset(name){
+  /* 电脑单文件版：内嵌压缩数据（window.DESKTOP_DATA 由 gen-desktop.py 注入；App 版无此对象零影响） */
+  if(window.DESKTOP_DATA && window.DESKTOP_DATA[name]) return inflateB64(window.DESKTOP_DATA[name]);
+  /* APK 环境：经原生桥分块读 assets；浏览器调试：fetch 同源文件 */
+  if(window.Android && window.Android.readAsset){
+    const size = window.Android.assetSize(name);
+    if(size <= 0) throw new Error('asset missing: ' + name);
+    const CH = 512 * 1024, parts = [];
+    for(let off = 0; off < size; off += CH){
+      const b64 = window.Android.readAsset(name, off, Math.min(CH, size - off));
+      if(!b64) throw new Error('read fail: ' + name);
+      parts.push(b64ToU8(b64));
+    }
+    let n = 0; for(const p of parts) n += p.length;
+    const out = new Uint8Array(n);
+    let o = 0; for(const p of parts){ out.set(p, o); o += p.length; }
+    return out;
+  }
+  const resp = await fetch(name);
+  if(!resp.ok) throw new Error('http ' + resp.status + ' ' + name);
+  return new Uint8Array(await resp.arrayBuffer());
+}
+
+class GeoTable {
+  /* v2 格式：[count u32][bcount u32][块表: start u32 + 流偏移 u32][varint 流]
+     每段: gap, len, payload…；每 1024 段一块，支持二分块定位 + 块内顺序解码 */
+  constructor(u8){
+    this.d = u8;
+    this.dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    this.count = this.dv.getUint32(0, true);
+    this.bcount = this.dv.getUint32(4, true);
+    this.streamBase = 8 + this.bcount * 8;
+  }
+  vi(off){
+    let r = 0, s = 0, b = 0;
+    do{
+      if(off >= this.d.length) return [-1, off];
+      b = this.d[off++];
+      r |= (b & 0x7F) << s; s += 7;
+    } while(b & 0x80);
+    return [r, off];
+  }
+  lookup(ip, nPayload){
+    let lo = 0, hi = this.bcount - 1;
+    while(lo < hi){
+      const mid = (lo + hi + 1) >> 1;
+      if(this.dv.getUint32(8 + mid * 8, true) <= ip) lo = mid; else hi = mid - 1;
+    }
+    let off = this.streamBase + this.dv.getUint32(8 + lo * 8 + 4, true);
+    let gap;
+    [gap, off] = this.vi(off);
+    if(gap < 0) return null;
+    let prevEnd = this.dv.getUint32(8 + lo * 8, true) - gap - 1;   /* 块首段 start = 块表 start */
+    for(let i = 0; i < 1024; i++){
+      let ln;
+      [ln, off] = this.vi(off);
+      if(ln < 0) return null;
+      const pl = [];
+      for(let j = 0; j < nPayload; j++){
+        let v; [v, off] = this.vi(off);
+        if(v < 0) return null;
+        pl.push(v);
+      }
+      const start = prevEnd + 1 + gap;
+      const end = start + ln;
+      if(ip <= end) return pl;
+      prevEnd = end;
+      [gap, off] = this.vi(off);
+      if(gap < 0) return null;
+    }
+    return null;
+  }
+}
+
+async function loadGeoData(){
+  const [cu, nu, au, asu, c1, c2, c3, c4] = await Promise.all([
+    loadAsset('geo/country.bin'), loadAsset('geo/cn.bin'), loadAsset('geo/asn.bin'),
+    loadAsset('geo/asnorg.bin'), loadAsset('geo/dict-country.txt'),
+    loadAsset('geo/dict-cnregion.txt'), loadAsset('geo/dict-cncity.txt'), loadAsset('geo/dict-org.txt'),
+  ]);
+  const td = new TextDecoder('utf-8');
+  return {
+    ctab: new GeoTable(cu), ntab: new GeoTable(nu), atab: new GeoTable(au),
+    asnorg: {dv: new DataView(asu.buffer, asu.byteOffset, asu.byteLength)},
+    dcountry: td.decode(c1).split('\n'), dregion: td.decode(c2).split('\n'),
+    dcity: td.decode(c3).split('\n'), dorg: td.decode(c4).split('\n'),
+  };
+}
+
+async function geoInit(){
+  if(geoState.loading || geoState.ready) return geoState.ready;
+  geoState.loading = true;
+  geoState.err = null;
+  try{
+    const next = await loadGeoData();
+    Object.assign(geoState, next);
+    geoState.ready = true;
+    if(lastResult) render(lastResult);          /* 数据就绪后刷新已渲染结果 */
+    return true;
+  }catch(e){
+    geoState.err = (e && e.message) || String(e);
+    console.error('geo init failed:', e);
+    return false;
+  }finally{
+    geoState.loading = false;
+  }
+}
+
+function geoUpdateInfo(info){
+  const el = $('geoUpdateStatus');
+  if(!el || !info) return;
+  const version = info.version && info.version !== 'unknown' ? info.version : '内置数据';
+  el.textContent = 'GeoLite ' + version + (info.updated ? ' · 已下载' : ' · APK 内置') + ' · 点击检查更新';
+}
+function requestGeoUpdate(){
+  if(window.Android && window.Android.geoUpdateCheck){
+    $('geoUpdateStatus').textContent = '正在检查 GeoLite 更新…';
+    window.Android.geoUpdateCheck();
+  }
+}
+function geoUpdateResult(updated, version, message){
+  $('geoUpdateStatus').textContent = message + '（' + version + '）· 点击重试';
+}
+
+function geoLookup(ip){
+  if(!geoState.ready) return null;
+  const c = geoState.ctab.lookup(ip, 1);
+  const cIdx = c ? c[0] : 0;
+  const row = cIdx > 0 ? (geoState.dcountry[cIdx] || '?\t?') : '?\t?';
+  const seg = row.split('\t');
+  const iso = seg[0] === '?' ? '' : seg[0];
+  let loc = seg[1] === '?' ? iso : seg[1];
+  if(iso === 'CN'){
+    const n = geoState.ntab.lookup(ip, 2);
+    if(n){
+      const rr = n[0] > 0 ? (geoState.dregion[n[0]] || '?') : '?';
+      const cc = n[1] > 0 ? (geoState.dcity[n[1]] || '?') : '?';
+      const parts = ['中国'];
+      if(rr !== '?') parts.push(rr);
+      if(cc !== '?') parts.push(cc);
+      loc = parts.join(' · ');
+    }
+  }
+  let asn = null, org = '';
+  const a = geoState.atab.lookup(ip, 1);
+  const aIdx = a ? a[0] : 0;
+  if(aIdx > 0){
+    const o = 4 + (aIdx - 1) * 8;
+    asn = geoState.asnorg.dv.getUint32(o, true);
+    const oi = geoState.asnorg.dv.getUint32(o + 4, true);
+    org = oi > 0 ? (geoState.dorg[oi] || '') : '';
+  }
+  return {loc, asn, org};
+}
+
+/* 主计算 */
+let lastResult = null;
+function compute(ipStr, maskStr, silent){
+  const ipHint = $('ipHint'), maskHint = $('maskHint');
+  if(!silent){ ipHint.textContent=''; maskHint.textContent=''; }
+  $('ip').classList.remove('err'); $('mask').classList.remove('err');
+
+  let ipPart = ipStr.trim(), maskPart = maskStr.trim();
+  if(ipPart.includes('/')){
+    const seg = ipPart.split('/');
+    if(seg.length === 2){ ipPart = seg[0]; maskPart = maskPart || seg[1]; }
+  }
+  const ip = ipToInt(ipPart);
+  const cidr = parseMask(maskPart);
+  let ok = true;
+  if(ip === null){
+    if(!silent){ ipHint.textContent = 'IP 格式无效，示例：192.168.1.100'; ipHint.classList.add('err'); $('ip').classList.add('err'); }
+    ok = false;
+  }
+  if(cidr === null){
+    if(!silent){ maskHint.textContent = '掩码无效：填 0–32 的 CIDR 位数（如 24）或点分十进制（如 255.255.255.0）'; maskHint.classList.add('err'); $('mask').classList.add('err'); }
+    ok = false;
+  }
+  if(!ok) return null;
+
+  const mask = maskOf(cidr);
+  const network = (ip & mask) >>> 0;
+  const total = Math.pow(2, 32 - cidr);
+  let broadcast = (network | ((~mask) >>> 0)) >>> 0;
+  let first = null, last = null, usable = null, usableTxt = '';
+  if(cidr === 32){ first = last = network; usable = 1; usableTxt = '单个主机地址（/32 通常用于精确路由/ACL）'; }
+  else if(cidr === 31){ first = network; last = broadcast; usable = 2; usableTxt = 'RFC 3021 点对点链路，两个地址均可用于主机'; }
+  else { first = network + 1; last = broadcast - 1; usable = total - 2; usableTxt = '扣除网络地址与广播地址'; }
+  const wildcard = ((~mask) >>> 0);
+
+  return {ip, cidr, mask, network, broadcast, first, last, total, usable, usableTxt, wildcard};
+}
+
+/* 结果渲染 */
+function render(r){
+  const g = $('grid');
+  g.innerHTML = '';
+  const geo = geoLookup(r.ip);
+  const items = [
+    ['网络地址', intToIp(r.network), 'c', '网络第一个地址'],
+    ['广播地址', intToIp(r.broadcast), 'p', '网络最后一个地址'],
+    ['首个可用主机', intToIp(r.first), 'g', ''],
+    ['末个可用主机', intToIp(r.last), 'g', ''],
+    ['子网掩码', intToIp(r.mask), 'b', ''],
+    ['通配符掩码', intToIp(r.wildcard), 'v', 'ACL 反掩码'],
+    ['CIDR 表示', intToIp(r.ip) + '/' + r.cidr, '', '点分/前缀记法'],
+    ['可用主机数', fmt(r.usable), 'g', r.usableTxt],
+    ['地址总数', fmt(r.total), '', '2^' + (32 - r.cidr) + ' 个地址'],
+    ['归属地', geo ? (geo.loc || '未知 / 保留段') : (geoState.err ? '数据加载失败' : '加载中…'), 'c', ''],
+    ['ASN', geo && geo.asn ? 'AS' + geo.asn : '—', 'a', ''],
+    ['运营商', geo && geo.org ? geo.org : '—', 'v', ''],
+  ];
+  for(const [k, v, cls, sub] of items){
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + (v || '—') + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    if(v) d.onclick = () => copyText(v);
+    g.appendChild(d);
+  }
+
+  /* 徽章 */
+  const b = $('badges');
+  b.innerHTML = '';
+  for(const [color, name] of classify(r.ip)){
+    const s = document.createElement('span');
+    s.className = 'badge ' + color; s.textContent = name;
+    b.appendChild(s);
+  }
+
+  /* 位比例条 */
+  const nb = r.cidr, hb = 32 - r.cidr;
+  $('netBits').textContent = nb + ' 位';
+  $('hostBits').textContent = hb + ' 位';
+  $('barNet').style.width = (nb / 32 * 100) + '%';
+  $('barHost').style.width = (hb / 32 * 100) + '%';
+  $('barNet').textContent = nb > 2 ? nb : '';
+  $('barHost').textContent = hb > 2 ? hb : '';
+
+  /* 二进制视图：三行包进横向滚动容器，同步滚动、逐位对齐 */
+  const bv = $('binView');
+  bv.innerHTML = '';
+  const sc = document.createElement('div');
+  sc.className = 'hscroll';
+  const rows = [
+    ['IP', r.ip], ['掩码', r.mask], ['网络', r.network],
+  ];
+  for(const [who, v] of rows){
+    const line = document.createElement('div');
+    line.className = 'binrow';
+    let html = '<span class="who">' + who + '</span>';
+    for(let oct = 3; oct >= 0; oct--){
+      let seg = '<span class="binseg' + (oct < 3 ? ' sep' : '') + '">';
+      for(let bit = 7; bit >= 0; bit--){
+        const idx = oct * 8 + bit;               /* idx=31 为第 1 位（MSB） */
+        const val = (v >>> idx) & 1;
+        seg += '<span class="bit ' + ((32 - r.cidr) <= idx ? 'n' : 'h') + '">' + val + '</span>';
+      }
+      seg += '</span>';
+      html += seg;
+    }
+    line.innerHTML = html;
+    sc.appendChild(line);
+  }
+  bv.appendChild(sc);
+  const lg = document.createElement('div');
+  lg.className = 'legend';
+  lg.innerHTML = '<span><i style="background:#22D3EE"></i>网络位</span><span><i style="background:#8B5CF6"></i>主机位</span><span style="margin-left:auto">从左至右为第 1–32 位</span>';
+  bv.appendChild(lg);
+}
+
+/* ═══════════════ 子网划分 ═══════════════ */
+let subMode = 'subnets';
+function log2ceil(n){ let c = 0, v = 1; while(v < n){ v *= 2; c++; } return c; }
+
+function subnetDivide(){
+  const r = lastResult;
+  const err = $('subnetErr');
+  err.textContent = ''; $('subnetOut').style.display = 'none';
+  $('subnetSrc').textContent = r ? ('基于 ' + intToIp(r.network) + '/' + r.cidr) : '';
+  if(!r){ err.textContent = '请先在上方输入有效的 IP 和掩码'; return; }
+
+  let newPrefix = -1, reason = '';
+  const rawN = $('n').value.trim();
+  const requested = Number(rawN);
+  if(rawN === '' || !Number.isSafeInteger(requested) || requested < 1){
+    err.textContent = '请输入正整数（支持科学计数法，小数请先换算为整数）'; return;
+  }
+  if(subMode === 'subnets'){
+    const n = requested;
+    newPrefix = r.cidr + log2ceil(n);
+    const real = Math.pow(2, log2ceil(n));
+    reason = '目标 ' + n + ' 个子网 → 借用 ' + log2ceil(n) + ' 位，实际生成 ' + real + ' 个等长子网（需为 2 的幂）';
+  } else {
+    const h = requested;
+    let hb = 0, cap = 1;
+    while(cap - (cap >= 4 ? 2 : 0) < h){ hb++; cap *= 2; if(hb >= 32) break; }
+    newPrefix = 32 - hb;
+    if(h === 1) reason = '每子网容纳 1 台主机，按 /32 单主机地址处理，需 0 个主机位';
+    else if(h === 2) reason = '每子网容纳 2 台主机，按 RFC 3021 /31 点对点规则处理，需 1 个主机位';
+    else reason = '每子网容纳 ' + h + ' 台主机，需 ⌈log2(' + (h + 2) + ')⌉ = ' + hb + ' 个主机位';
+  }
+
+  if(newPrefix < r.cidr || newPrefix > 32){
+    err.textContent = '无法划分：新前缀 /' + newPrefix + ' 超出当前网络 /' + r.cidr + ' 的可用位';
+    return;
+  }
+  if(newPrefix > 30 && subMode === 'hosts' && newPrefix < 31){
+    /* /31、/32 场景由结果区解释，此分支留空 */
+  }
+  if(newPrefix - r.cidr > 8){
+    err.textContent = '一次最多借用 8 位（256 个子网）。请分步划分。';
+    return;
+  }
+
+  const count = Math.pow(2, newPrefix - r.cidr);
+  const step  = Math.pow(2, 32 - newPrefix);
+  const nMask = maskOf(newPrefix);
+
+  $('subnetInfo').innerHTML = '';
+  const info = [
+    ['原网络', intToIp(r.network) + '/' + r.cidr, 'b', ''],
+    ['新前缀', '/' + newPrefix, 'c', reason],
+    ['子网掩码', intToIp(nMask), 'b', ''],
+    ['子网数量', fmt(count) + ' 个', 'g', '每个含 ' + fmt(step) + ' 个地址'],
+  ];
+  for(const [k, v, cls, sub] of info){
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    d.onclick = () => copyText(v);
+    $('subnetInfo').appendChild(d);
+  }
+
+  const t = $('subnetTable');
+  let html = '<tr><th>子网</th><th>网络地址</th><th>可用主机范围</th><th>广播地址</th></tr>';
+  const maxShow = Math.min(count, 64);
+  for(let i = 0; i < maxShow; i++){
+    const base = r.network + i * step;
+    const bc = base + step - 1;
+    let range;
+    if(newPrefix === 32) range = intToIp(base) + '（单主机）';
+    else if(newPrefix === 31) range = intToIp(base) + ' ~ ' + intToIp(bc);
+    else range = intToIp(base + 1) + ' ~ ' + intToIp(bc - 1);
+    html += '<tr><td>#' + (i + 1) + '</td><td>' + intToIp(base) + '</td><td>' + range + '</td><td>' + intToIp(bc) + '</td></tr>';
+  }
+  t.innerHTML = html;
+  $('subnetNote').innerHTML = count > maxShow
+    ? '<b>仅显示前 ' + maxShow + ' 个子网</b>，共 ' + fmt(count) + ' 个。'
+    : '新前缀下每个子网可用主机数：' + (newPrefix === 32 ? '1' : newPrefix === 31 ? '2（RFC 3021）' : fmt(Math.pow(2, 32 - newPrefix) - 2)) + ' 台。';
+  $('subnetOut').style.display = 'block';
+}
+
+/* ═══════════════ 历史 ═══════════════ */
+const HKEY = 'ipcalc_history';
+function getHist(){ try{ return JSON.parse(localStorage.getItem(HKEY)) || []; }catch(e){ return []; } }
+function addHist(r){
+  const list = getHist().filter(h => !(h.ip === r.ip && h.cidr === r.cidr));
+  list.unshift({ip: r.ip, cidr: r.cidr, t: new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'})});
+  try{ localStorage.setItem(HKEY, JSON.stringify(list.slice(0, 10))); }catch(e){}
+  renderHist();
+}
+function renderHist(){
+  const list = getHist(), h = $('hist');
+  h.innerHTML = '';
+  if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，输入 IP 后自动保存</div>'; return; }
+  for(const it of list){
+    const d = document.createElement('div');
+    d.className = 'hist-item';
+    d.innerHTML = '<span class="ip">' + intToIp(it.ip) + '</span><span class="tag">/' + it.cidr + '</span><span class="t">' + it.t + '</span>';
+    d.onclick = () => { $('ip').value = intToIp(it.ip); $('mask').value = it.cidr; onInput(false); window.scrollTo({top:0, behavior:'smooth'}); };
+    h.appendChild(d);
+  }
+}
+$('clearHist').onclick = () => { try{ localStorage.removeItem(HKEY); }catch(e){} renderHist(); showToast('历史已清空'); };
+
+/* IPv6 历史 */
+const HKEY6 = 'ipcalc6_history';
+function getHist6(){ try{ return JSON.parse(localStorage.getItem(HKEY6)) || []; }catch(e){ return []; } }
+function addHist6(r){
+  const a = v6Compress(r.v) + '/' + r.p;
+  const list = getHist6().filter(h => h.a !== a);
+  list.unshift({a, t: new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'})});
+  try{ localStorage.setItem(HKEY6, JSON.stringify(list.slice(0, 10))); }catch(e){}
+  renderHist6();
+}
+function renderHist6(){
+  const list = getHist6(), h = $('hist6');
+  h.innerHTML = '';
+  if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，输入 IPv6 地址后自动保存</div>'; return; }
+  for(const it of list){
+    const d = document.createElement('div');
+    d.className = 'hist-item';
+    const ci = it.a.lastIndexOf('/');
+    d.innerHTML = '<span class="ip">' + it.a.slice(0, ci) + '</span><span class="tag">/' + it.a.slice(ci + 1) + '</span><span class="t">' + it.t + '</span>';
+    d.onclick = () => { $('ip6').value = it.a; onInput6(); window.scrollTo({top:0}); };
+    h.appendChild(d);
+  }
+}
+$('clearHist6').onclick = () => { try{ localStorage.removeItem(HKEY6); }catch(e){} renderHist6(); showToast('历史已清空'); };
+
+/* ═══════════════ 复制 ═══════════════ */
+function copyText(t){
+  if(window.Android && window.Android.copy){ window.Android.copy(t); return; }
+  try{
+    navigator.clipboard.writeText(t).then(() => showToast('已复制：' + t));
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); showToast('已复制：' + t);
+  }
+}
+let toastTimer = null;
+function showToast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+/* ═══════════════ 核心：IPv6 计算（BigInt 实现 128 位） ═══════════════ */
+const V6FULL = (1n << 128n) - 1n;
+function parseIPv6(str){
+  let s = str.trim().toLowerCase();
+  let p = null;
+  const si = s.indexOf('/');
+  if(si >= 0){
+    const ps = s.slice(si + 1).trim();
+    s = s.slice(0, si);
+    if(!/^\d{1,3}$/.test(ps)) return null;
+    p = parseInt(ps, 10);
+    if(p > 128) return null;
+  }
+  if(s === '') return null;
+  if(!/^[0-9a-f:.]+$/.test(s)) return null;
+  if((s.match(/::/g) || []).length > 1) return null;
+  if(s.includes('.')){                       /* 内嵌 IPv4，如 ::ffff:192.168.1.1 */
+    const parts = s.split(':');
+    const v4 = ipToInt(parts[parts.length - 1]);
+    if(v4 === null) return null;
+    parts[parts.length - 1] = (((v4 >>> 16) & 0xffff).toString(16)) + ':' + (v4 & 0xffff).toString(16);
+    s = parts.join(':');
+  }
+  let groups;
+  if(s.includes('::')){
+    const seg = s.split('::');
+    const ga = seg[0] === '' ? [] : seg[0].split(':');
+    const gb = seg[1] === '' ? [] : seg[1].split(':');
+    const fill = 8 - ga.length - gb.length;
+    if(fill < 1) return null;                /* :: 至少需压缩一组零 */
+    groups = ga.concat(new Array(fill).fill('0'), gb);
+  } else groups = s.split(':');
+  if(groups.length !== 8) return null;
+  let v = 0n;
+  for(const g of groups){
+    if(!/^[0-9a-f]{1,4}$/.test(g)) return null;
+    v = (v << 16n) | BigInt(parseInt(g, 16));
+  }
+  return {v, p};
+}
+function v6Mask(p){ return p <= 0 ? 0n : ((1n << BigInt(p)) - 1n) << BigInt(128 - p); }
+function v6Compress(v){
+  const g = [];
+  for(let i = 7; i >= 0; i--) g.push(((v >> BigInt(i * 16)) & 0xffffn).toString(16));
+  let bs = -1, bl = 0, cs = -1, cl = 0;
+  g.forEach((x, i) => {
+    if(x === '0'){ if(cs < 0){ cs = i; cl = 1; } else cl++; if(cl > bl){ bl = cl; bs = cs; } }
+    else { cs = -1; cl = 0; }
+  });
+  if(bl < 2) return g.join(':');              /* RFC 5952：零序列不足 2 组不压缩 */
+  return g.slice(0, bs).join(':') + '::' + g.slice(bs + bl).join(':');
+}
+function v6Full(v){
+  const p = [];
+  for(let i = 7; i >= 0; i--) p.push(((v >> BigInt(i * 16)) & 0xffffn).toString(16).padStart(4, '0'));
+  return p.join(':');
+}
+const v6Types = [
+  ['::1', 128, '环回地址 Loopback', 'r'],
+  ['::', 128, '未指定地址', 'r'],
+  ['::ffff:0:0', 96, 'IPv4 映射地址', 'a'],
+  ['64:ff9b:1::', 48, '本地网络 NAT64（RFC 6052）', 'a'],
+  ['64:ff9b::', 96, '知名前缀 NAT64', 'a'],
+  ['100::', 64, '仅丢弃地址段 Discard-Only', 'r'],
+  ['2001:2::', 48, '基准测试地址段（RFC 5180）', 'a'],
+  ['2001:db8::', 32, '文档示例段（RFC 3849）', 'a'],
+  ['2001::', 32, 'Teredo 隧道', 'a'],
+  ['2002::', 16, '6to4 隧道', 'a'],
+  ['fc00::', 7, 'ULA 唯一本地地址', 'g'],
+  ['fe80::', 10, '链路本地地址', 'a'],
+  ['ff00::', 8, '组播地址', 'v'],
+].map(t => ({nv: parseIPv6(t[0]).v, bits: t[1], name: t[2], color: t[3]}));
+function classify6(v){
+  for(const t of v6Types){
+    if((v & v6Mask(t.bits)) === t.nv) return [[t.color, t.name]];
+  }
+  if((v & v6Mask(3)) === parseIPv6('2000::').v) return [['g', '全球单播地址（公网）']];
+  return [['r', '保留 / 未分配地址段']];
+}
+function compute6(str){
+  const hint = $('ip6Hint');
+  hint.textContent = ''; hint.classList.remove('err');
+  $('ip6').classList.remove('err');
+  if(str.trim() === '') return null;
+  const r = parseIPv6(str);
+  if(!r){
+    hint.textContent = 'IPv6 格式无效，示例：2001:db8::1/64、::ffff:192.168.1.1/96';
+    hint.classList.add('err'); $('ip6').classList.add('err');
+    return null;
+  }
+  const p = r.p === null ? 64 : r.p;          /* 未写前缀默认 /64 */
+  const m = v6Mask(p);
+  return {v: r.v, p, net: r.v & m, last: (r.v & m) | (~m & V6FULL), total: 1n << BigInt(128 - p)};
+}
+function render6(r){
+  const g = $('grid6'); g.innerHTML = '';
+  const usableNote = r.p === 128 ? '单个地址（/128 精确路由）'
+    : r.p === 127 ? 'RFC 6164 点对点链路，两个地址均可用于接口'
+    : 'IPv6 子网无广播/网络地址保留，全部地址可分配给接口';
+  /* modified EUI-64 形式识别：固定 16 位 0xfffe 的随机命中率为 2^-16。
+     仅凭 IID 无法证明来源，因此只展示候选 MAC/候选厂商，不作确定性反查。 */
+  const iid = r.v & ((1n << 64n) - 1n);
+  const isEui = ((iid >> 24n) & 0xFFFFn) === 0xFFFEn;
+  let iidTxt = '随机/私有标识符';
+  let iidCls = 'a';
+  let macNum = -1;
+  if(isEui){
+    const mac = ((((iid >> 40n) & 0xFFFFFFn) ^ 0x020000n) << 24n) | (iid & 0xFFFFFFn);
+    iidTxt = '候选 MAC ' + mac.toString(16).padStart(12, '0').match(/../g).join(':');
+    iidCls = 'c';
+    macNum = Number(mac);
+  }
+  const items = [
+    ['网络地址', v6Compress(r.net), 'c', '所属子网的第一个地址'],
+    ['范围末地址', v6Compress(r.last), 'p', '子网内最后一个地址'],
+    ['CIDR 表示', v6Compress(r.v) + '/' + r.p, '', 'RFC 5952 规范压缩形式'],
+    ['前缀长度', '/' + r.p, 'c', '网络位 ' + r.p + ' 位 · 主机位 ' + (128 - r.p) + ' 位'],
+    ['地址总数', r.total.toLocaleString('en-US'), 'g', '2^' + (128 - r.p) + ' · ' + usableNote],
+    ['完整展开形式', v6Full(r.v), 'a', '8 组 4 位十六进制'],
+    ['网络地址展开', v6Full(r.net), 'a', ''],
+    ['接口标识符', iidTxt, iidCls, isEui ? '符合 modified EUI-64 形式；仅凭 IID 无法确认实际来源' : ''],
+  ];
+  for(const [k, v, cls, sub] of items){
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    d.onclick = () => copyText(v);
+    g.appendChild(d);
+  }
+  const b = $('badges6'); b.innerHTML = '';
+  for(const [color, name] of classify6(r.v)){
+    const s = document.createElement('span');
+    s.className = 'badge ' + color; s.textContent = name;
+    b.appendChild(s);
+  }
+  if(macNum >= 0){                       /* EUI-64：顺便用 OUI 库查厂商 */
+    const org = macOrg(macNum);
+    const s = document.createElement('span');
+    s.className = 'badge ' + (org ? 'g' : 'a');
+    s.textContent = '候选厂商：' + (org ? org : (org === null ? '厂商加载中…' : '未知'));
+    b.appendChild(s);
+  }
+  $('netBits6').textContent = r.p + ' 位';
+  $('hostBits6').textContent = (128 - r.p) + ' 位';
+  $('barNet6').style.width = (r.p / 128 * 100) + '%';
+  $('barHost6').style.width = ((128 - r.p) / 128 * 100) + '%';
+  $('barNet6').textContent = r.p > 8 ? r.p : '';
+  $('barHost6').textContent = (128 - r.p) > 8 ? (128 - r.p) : '';
+  /* 分组视图：8 组包进横向滚动容器，网络位青色 / 主机位紫色 / 跨界白色 */
+  const gv = $('grpView'); gv.innerHTML = '';
+  const line = document.createElement('div'); line.className = 'grpline';
+  for(let i = 0; i < 8; i++){
+    const hexv = ((r.v >> BigInt((7 - i) * 16)) & 0xffffn).toString(16).padStart(4, '0');
+    const d = document.createElement('div');
+    d.className = 'grp ' + ((i + 1) * 16 <= r.p ? 'n' : i * 16 >= r.p ? 'h' : 'm');
+    d.innerHTML = '<span class="g16">' + hexv + '</span><span class="gx">' + (i + 1) + '</span>';
+    d.onclick = () => copyText(hexv);
+    line.appendChild(d);
+  }
+  const sc6 = document.createElement('div'); sc6.className = 'hscroll';
+  sc6.appendChild(line);
+  gv.appendChild(sc6);
+  const lg = document.createElement('div');
+  lg.className = 'legend';
+  lg.innerHTML = '<span><i style="background:#22D3EE"></i>网络位组</span><span><i style="background:#8B5CF6"></i>主机位组</span><span>白色为跨界组</span>';
+  gv.appendChild(lg);
+}
+function onInput6(){
+  const r = compute6($('ip6').value);
+  if(r){ render6(r); $('res6Card').style.display = 'block'; $('grpCard').style.display = 'block'; addHist6(r); }
+  else { $('res6Card').style.display = 'none'; $('grpCard').style.display = 'none'; }
+}
+
+/* ═══════════════ 速率单位换算（bps ↔ B/s 全系列） ═══════════════ */
+const CONV_UNITS = [
+  ['bps', false, 0], ['Kbps', false, 1], ['Mbps', false, 2], ['Gbps', false, 3], ['Tbps', false, 4],
+  ['B/s', true, 0],  ['KB/s', true, 1],  ['MB/s', true, 2],  ['GB/s', true, 3],  ['TB/s', true, 4],
+];
+const convState = {unit: 'Mbps'};
+const unitFactor = (isByte, mag) => (isByte ? 8 : 1) * Math.pow(1000, mag);
+function fmtRate(x){
+  if(!isFinite(x)) return '—';
+  if(x === 0) return '0';
+  const a = Math.abs(x);
+  /* 不用科学计数法：小数点后最多 15 位，四舍五入去尾零；小于最小可显值时标注 */
+  const s = Number(x.toFixed(15)).toLocaleString('en-US', {maximumFractionDigits: 15});
+  if(s === '0' && a > 0) return '<0.000000000000001';
+  return s;
+}
+function renderConv(){
+  const hint = $('convHint');
+  hint.textContent = ''; hint.classList.remove('err');
+  $('convVal').classList.remove('err');
+  const raw = $('convVal').value.trim();
+  const v = parseFloat(raw);
+  if(raw === '' || isNaN(v) || v < 0){
+    $('convRes').style.display = 'none';
+    if(raw !== ''){ hint.textContent = '请输入非负数值'; hint.classList.add('err'); $('convVal').classList.add('err'); }
+    return;
+  }
+  const u = CONV_UNITS.find(x => x[0] === convState.unit);
+  const bps = v * unitFactor(u[1], u[2]);
+  const g = $('convGrid'); g.innerHTML = '';
+  for(const [name, isByte, mag] of CONV_UNITS){
+    const val = fmtRate(bps / unitFactor(isByte, mag));
+    const d = document.createElement('div');
+    d.className = 'item' + (name === convState.unit ? ' cur' : '');
+    d.innerHTML = '<div class="k">' + name + '</div><div class="v ' + (isByte ? 'g' : 'c') + '">' + val + '</div>';
+    const copyV = val + ' ' + name;
+    d.onclick = () => copyText(copyV);
+    g.appendChild(d);
+  }
+  $('convNote').innerHTML = '<b>常用对照</b>：100M 宽带 ≈ 12.5 MB/s；300M ≈ 37.5 MB/s；1000M（千兆）≈ 125 MB/s；10G 万兆 ≈ 1250 MB/s。速记：带宽 Mbps ÷ 8 = 下载速度 MB/s';
+  $('convRes').style.display = 'block';
+  addConvHist(raw, convState.unit);
+}
+/* 单位选择 chips */
+for(const [name] of CONV_UNITS){
+  const s = document.createElement('span');
+  s.className = 'chip' + (name === convState.unit ? ' on' : '');
+  s.textContent = name;
+  s.onclick = () => {
+    convState.unit = name;
+    document.querySelectorAll('#unitChips .chip').forEach(c => c.classList.toggle('on', c.textContent === name));
+    renderConv();
+  };
+  $('unitChips').appendChild(s);
+}
+let debC = null;
+$('convVal').addEventListener('input', () => { clearTimeout(debC); debC = setTimeout(renderConv, 250); });
+
+/* 单位换算历史（最近 10 条） */
+const HKEYC = 'ipcalc_conv_history';
+function getConvHist(){ try{ return JSON.parse(localStorage.getItem(HKEYC)) || []; }catch(e){ return []; } }
+function addConvHist(v, u){
+  const list = getConvHist().filter(h => !(h.v === v && h.u === u));
+  list.unshift({v, u, t: new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'})});
+  try{ localStorage.setItem(HKEYC, JSON.stringify(list.slice(0, 10))); }catch(e){}
+  renderConvHist();
+}
+function renderConvHist(){
+  const list = getConvHist(), h = $('histC');
+  h.innerHTML = '';
+  if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，换算后自动保存</div>'; return; }
+  for(const it of list){
+    const d = document.createElement('div');
+    d.className = 'hist-item';
+    d.innerHTML = '<span class="ip">' + it.v + ' ' + it.u + '</span><span class="t">' + it.t + '</span>';
+    d.onclick = () => {
+      $('convVal').value = it.v;
+      convState.unit = it.u;
+      document.querySelectorAll('#unitChips .chip').forEach(c => c.classList.toggle('on', c.textContent === it.u));
+      renderConv();
+      window.scrollTo({top:0});
+    };
+    h.appendChild(d);
+  }
+}
+$('clearHistC').onclick = () => { try{ localStorage.removeItem(HKEYC); }catch(e){} renderConvHist(); showToast('历史已清空'); };
+
+/* ═══════════════ MAC OUI 查询（离线，manuf/IEEE 数据） ═══════════════ */
+const ouiState = {ready: false, loading: false, err: null, t24: null, t28: null, t36: null, dorg: null};
+async function ouiInit(){
+  if(ouiState.loading || ouiState.ready) return;
+  ouiState.loading = true;
+  try{
+    const [a, b, c, d] = await Promise.all([
+      loadAsset('oui/t24.bin'), loadAsset('oui/t28.bin'), loadAsset('oui/t36.bin'),
+      loadAsset('oui/dict-org.txt'),
+    ]);
+    const mk = u8 => ({d: u8, dv: new DataView(u8.buffer, u8.byteOffset, u8.byteLength), n: new DataView(u8.buffer, u8.byteOffset, u8.byteLength).getUint32(0, true)});
+    ouiState.t24 = mk(a);
+    ouiState.t28 = mk(b);
+    ouiState.t36 = mk(c);
+    ouiState.dorg = new TextDecoder('utf-8').decode(d).split('\n');
+    ouiState.ready = true;
+    if($('mac').value.trim()) onMacInput();
+    onInput6();                            /* OUI 就绪后刷新 EUI-64 厂商徽章 */
+  }catch(e){
+    ouiState.err = (e && e.message) || String(e);
+    console.error('oui init failed:', e);
+  }
+}
+/* 定长表等值二分：命中返回 orgIdx，否则 0 */
+function ouiFind(t, key, recLen, keyAt){
+  let lo = 0, hi = t.n - 1;
+  while(lo <= hi){
+    const mid = (lo + hi) >> 1;
+    const o = 4 + mid * recLen;
+    const k = keyAt(t, o);
+    if(k === key) return t.dv.getUint16(o + recLen - 2, true);
+    if(k < key) lo = mid + 1; else hi = mid - 1;
+  }
+  return 0;
+}
+/* 最长前缀查询：部分输入先左对齐到 48 位，且不使用比输入更具体的分配记录。 */
+function macOrg(val, hexDigits){
+  if(!ouiState.ready) return null;
+  const digits = hexDigits || 12;
+  const bits = digits * 4;
+  const val48 = digits === 12 ? val : val * Math.pow(2, 48 - bits);
+  const m36 = Math.floor(val48 / 4096);
+  const m28 = Math.floor(val48 / 1048576);
+  const m24 = Math.floor(val48 / 16777216);
+  let oi = 0;
+  if(bits >= 36) oi = ouiFind(ouiState.t36, m36, 7, (t, o) => {
+    const lo = (t.d[o] | (t.d[o+1] << 8) | (t.d[o+2] << 16) | (t.d[o+3] << 24)) >>> 0;
+    return lo + t.d[o+4] * 4294967296;
+  });
+  if(!oi && bits >= 28) oi = ouiFind(ouiState.t28, m28, 6, (t, o) => t.dv.getUint32(o, true));
+  if(!oi && bits >= 24) oi = ouiFind(ouiState.t24, m24, 6, (t, o) => t.dv.getUint32(o, true));
+  return oi ? (ouiState.dorg[oi] || '') : '';
+}
+function parseMac(s){
+  const raw = s.trim().toLowerCase();
+  if(!raw || !/^[0-9a-f:.\-\s]+$/.test(raw)) return null;
+  const h = raw.replace(/[^0-9a-f]/g, '');
+  return (h.length >= 6 && h.length <= 12) ? h : null;
+}
+function onMacInput(){
+  const hint = $('macHint');
+  hint.textContent = ''; hint.classList.remove('err');
+  $('mac').classList.remove('err');
+  const h = parseMac($('mac').value);
+  if(!h){
+    $('macRes').style.display = 'none';
+    if($('mac').value.trim() !== ''){
+      hint.textContent = 'MAC 格式无效：需要 6~12 位十六进制（至少 3 字节）';
+      hint.classList.add('err'); $('mac').classList.add('err');
+    }
+    return;
+  }
+  const val = parseInt(h, 16);
+  const org = macOrg(val, h.length);
+  const pairs = h.match(/../g);
+  const items = [
+    ['厂商', org === null ? (ouiState.err ? '数据加载失败' : '加载中…') : (org || '未知厂商'), 'c', ''],
+  ];
+  if(h.length === 12){
+    items.push(['冒号格式', pairs.join(':'), '', '']);
+    items.push(['思科点分', pairs[0] + pairs[1] + '.' + pairs[2] + pairs[3] + '.' + pairs[4] + pairs[5], 'b', '']);
+    items.push(['连字符', pairs.join('-'), 'v', '']);
+  }
+  const g = $('macGrid'); g.innerHTML = '';
+  for(const [k, v, cls, sub] of items){
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    d.onclick = () => copyText(v);
+    g.appendChild(d);
+  }
+  const b = $('macBadges'); b.innerHTML = '';
+  if(h.length === 12){
+    const first = parseInt(h.slice(0, 2), 16);
+    b.innerHTML = '<span class="badge ' + ((first & 0x02) ? 'a' : 'g') + '">' + ((first & 0x02) ? '本地管理 LAM' : '全球唯一 UAA') + '</span>' +
+      '<span class="badge ' + ((first & 0x01) ? 'r' : 'b') + '">' + ((first & 0x01) ? '组播地址' : '单播地址') + '</span>';
+  }
+  $('macRes').style.display = 'block';
+  addHistM(h);
+}
+/* MAC 历史（最近 10 条） */
+const HKEYM = 'ipcalc_mac_history';
+function getHistM(){ try{ return JSON.parse(localStorage.getItem(HKEYM)) || []; }catch(e){ return []; } }
+function addHistM(h){
+  const list = getHistM().filter(x => x.m !== h);
+  list.unshift({m: h, t: new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'})});
+  try{ localStorage.setItem(HKEYM, JSON.stringify(list.slice(0, 10))); }catch(e){}
+  renderHistM();
+}
+function renderHistM(){
+  const h = $('histM'); if(!h) return;
+  const list = getHistM();
+  h.innerHTML = '';
+  if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，输入 MAC 后自动保存</div>'; }
+  for(const it of list){
+    const d = document.createElement('div');
+    d.className = 'hist-item';
+    const disp = it.m.match(/.{1,2}/g).join(':');
+    d.innerHTML = '<span class="ip">' + disp + '</span><span class="t">' + it.t + '</span>';
+    d.onclick = () => { $('mac').value = disp; onMacInput(); };
+    h.appendChild(d);
+  }
+  $('macHistWrap').style.display = list.length ? 'block' : 'none';
+}
+$('clearHistM').onclick = () => { try{ localStorage.removeItem(HKEYM); }catch(e){} renderHistM(); showToast('历史已清空'); };
+let debM = null;
+$('mac').addEventListener('input', () => { clearTimeout(debM); debM = setTimeout(onMacInput, 300); });
+
+/* ═══════════════ 网络诊断（Ping / Tracert，原生桥执行系统 ping） ═══════════════ */
+const diagState = {running: false, mode: ''};
+const diagPingStat = {sent: 0, recv: 0, last: 0, min: 1e9, max: 0, sum: 0};
+function resetPingStat(){
+  diagPingStat.sent = 0; diagPingStat.recv = 0; diagPingStat.last = 0;
+  diagPingStat.min = 1e9; diagPingStat.max = 0; diagPingStat.sum = 0;
+  diagState.lastSeq = 0;
+  diagState.replies = new Set();
+  diagState.misses = new Set();
+  diagState.pending = new Map();
+  diagState.statsBuf = '';
+}
+function renderPingStat(isFinal){
+  const sent = diagPingStat.sent, recv = diagPingStat.recv;
+  if(sent === 0){
+    $('diagStat').textContent = isFinal ? '未观察到有效的数据包序号' : '';
+    return;
+  }
+  /* sent 是观察到的最大序号，只能作为发送数下限；末尾静默丢包无法由 ping 输出反推。 */
+  const lost = Math.max(0, sent - recv);
+  const loss = Math.round(lost / sent * 1000) / 10;
+  let s = (isFinal ? '观测统计' : '实时') + ' ▸ 已发≥' + sent + ' · 已收 ' + recv + ' · 推定丢包 ' + loss + '%';
+  if(recv > 0){
+    s += ' · RTT 当前 ' + diagPingStat.last + ' ms ｜ min ' + diagPingStat.min.toFixed(1) +
+      ' / avg ' + (diagPingStat.sum / recv).toFixed(1) + ' / max ' + diagPingStat.max + ' ms';
+  } else s += ' · 尚无成功回复';
+  if(diagState.mode === 'pinginf') s += '；末尾静默丢包可能未计入';
+  $('diagStat').textContent = s;
+}
+function diagBusy(on){
+  diagState.running = on;
+  ['btnPing', 'btnPingInf', 'btnTrace'].forEach(id => {
+    const el = $(id);
+    el.style.opacity = on ? .4 : 1;
+    el.style.pointerEvents = on ? 'none' : 'auto';
+  });
+  $('btnCancel').style.display = on ? 'inline-block' : 'none';
+}
+function diagLineRaw(text, cls){
+  const wrap = $('diagOut');
+  const d = document.createElement('div');
+  d.className = 'l' + (cls ? ' ' + cls : '');
+  d.textContent = text;
+  wrap.appendChild(d);
+  while(wrap.children.length > 300) wrap.removeChild(wrap.firstChild);   /* 长跑保留近期 300 行 */
+  wrap.scrollTop = wrap.scrollHeight;
+}
+function nowTime(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0');
+}
+function statOnReply(seq, t){
+  if(diagState.replies.has(seq)){ renderPingStat(); return; }
+  diagState.replies.add(seq);
+  diagState.misses.delete(seq);
+  diagState.pending.delete(seq);
+  diagPingStat.sent = Math.max(diagPingStat.sent, seq);
+  diagPingStat.recv = diagState.replies.size;
+  diagPingStat.last = t;
+  diagPingStat.min = Math.min(diagPingStat.min, t);
+  diagPingStat.max = Math.max(diagPingStat.max, t);
+  diagPingStat.sum += t;
+  renderPingStat();
+}
+function statOnMiss(seq){
+  if(!diagState.replies.has(seq)) diagState.misses.add(seq);
+  diagState.pending.delete(seq);
+  diagPingStat.sent = Math.max(diagPingStat.sent, seq);
+  renderPingStat();
+}
+function markMiss(seq){
+  if(diagState.replies.has(seq) || diagState.misses.has(seq)) return;
+  diagState.pending.delete(seq);
+  diagLineRaw(nowTime() + '  #' + String(seq).padStart(2,'0') + '  请求超时', 'dl-err');
+  statOnMiss(seq);
+}
+/* 新最大序号发现跳号时先保留一轮宽限，避免乱序回复被立即误报；宽限后才标红。 */
+function flushMissed(seq){
+  if(seq <= diagState.lastSeq) return;
+  for(const [s, grace] of Array.from(diagState.pending.entries())){
+    if(s >= seq) continue;
+    if(grace <= 1) markMiss(s); else diagState.pending.set(s, grace - 1);
+  }
+  for(let s = diagState.lastSeq + 1; s < seq; s++){
+    if(!diagState.replies.has(s) && !diagState.misses.has(s) && !diagState.pending.has(s)){
+      diagState.pending.set(s, 1);
+    }
+  }
+  diagState.lastSeq = seq;
+}
+function flushPendingMisses(){
+  for(const s of Array.from(diagState.pending.keys())) markMiss(s);
+}
+function diagStart(mode){
+  const hint = $('diagHint');
+  hint.textContent = ''; hint.classList.remove('err');
+  const t = $('diagTarget').value.trim();
+  const okIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(t) && t.split('.').every(x => +x <= 255);
+  const okHost = /[a-zA-Z]/.test(t) && /^[0-9a-zA-Z][0-9a-zA-Z.\-]{1,253}$/.test(t);
+  if(!okIp && !okHost){ hint.textContent = '请输入有效的 IPv4 地址或域名'; hint.classList.add('err'); return; }
+  if(!(window.Android && window.Android.diagStart)){ hint.textContent = '此功能需在手机 App 内使用；电脑请用系统命令行的 ping / tracert'; hint.classList.add('err'); return; }
+  $('diagOutWrap').style.display = 'block';
+  $('diagOut').innerHTML = '';
+  $('diagStat').textContent = '';
+  resetPingStat();
+  diagState.mode = mode;
+  diagBusy(true);
+  window.Android.diagStart(mode, t);
+}
+function diagLine(line){
+  if(typeof line !== 'string') return;
+  const i = line.indexOf('|');
+  const tag = i < 0 ? '' : line.slice(0, i);
+  const body = i < 0 ? line : line.slice(i + 1);
+  if(tag === 'LINE'){
+    const isPing = diagState.mode === 'ping' || diagState.mode === 'pinginf';
+    if(!isPing){
+      diagLineRaw(body, /^From /.test(body) ? 'dl-info' : '');
+      return;
+    }
+    /* 头行灰显；统计行不渲染，存入 statsBuf 供结束后汇总 */
+    if(/^PING /.test(body)){ diagLineRaw(body, 'dl-info'); return; }
+    if(/^---/.test(body) || /packets transmitted/.test(body) || /rtt min\/avg\/max/.test(body)){
+      diagState.statsBuf += body + '\n';
+      return;
+    }
+    /* 收包行：时间 → 序号 → RTT → ttl（重要度自左向右递减，窄屏一行放得下） */
+    const rm = body.match(/bytes from\s+([0-9.]+).*?icmp_seq=(\d+).*?ttl=(\d+).*?time[=<]\s*([0-9.]+)\s*ms/);
+    if(rm){
+      const seq = +rm[2];
+      flushMissed(seq);
+      diagLineRaw(nowTime() + '  #' + String(seq).padStart(2,'0') + '  ' + rm[4] + ' ms  ttl=' + rm[3]);
+      statOnReply(seq, +rm[4]);
+      return;
+    }
+    /* 错误行（TTL 超时 / 目标不可达）：红色，计入丢包 */
+    const fm = body.match(/From\s+(\S+?):?\s+icmp_seq=(\d+)\s*(.*)$/);
+    if(fm){
+      const seq = +fm[2];
+      flushMissed(seq);
+      const why = /exceeded/i.test(fm[3]) ? 'TTL 超时' : /unreachable/i.test(fm[3]) ? '不可达' : '错误';
+      diagLineRaw(nowTime() + '  #' + String(seq).padStart(2,'0') + '  ' + why + ' · ' + fm[1], 'dl-err');
+      statOnMiss(seq);
+      return;
+    }
+    diagLineRaw(body, 'dl-info');
+  } else if(tag === 'INFO'){
+    diagLineRaw(body, 'dl-info');
+  } else if(tag === 'ERR'){
+    diagLineRaw(body, 'dl-err');
+  } else if(tag === 'JUMP'){
+    const p = body.split('|');
+    const ttl = p[0], ip = p[1], rtt = p[2], reached = p[3] === '1';
+    if(ip === '*'){
+      diagLineRaw(String(ttl).padStart(2) + '  *', 'dl-info');
+    } else {
+      let extra = '';
+      const v = ip.split('.').reduce((a, x) => ((a << 8) + (+x)) >>> 0, 0) >>> 0;
+      const g = geoLookup(v);
+      if(g){
+        const loc = g.loc || '未知';
+        const asn = g.asn ? ' | AS' + g.asn : '';
+        extra = '  ' + loc + asn;
+      }
+      diagLineRaw(String(ttl).padStart(2) + '  ' + ip + (rtt ? '  ' + rtt + 'ms' : '') + extra, reached ? 'dl-ok' : 'dl-hop');
+      if(reached) diagLineRaw('     ✔ 已到达目标', 'dl-ok');
+    }
+  } else if(tag === 'TBEGIN'){
+    diagLineRaw('逐跳追踪中（每跳最多 2 次探测）…', 'dl-info');
+  } else if(tag === 'TEND'){
+  } else if(tag === 'TCANCEL'){
+    diagLineRaw('已取消', 'dl-err');
+  } else {
+    diagLineRaw(line);
+  }
+}
+function diagDone(code){
+  diagBusy(false);
+  if(diagState.mode === 'ping' || diagState.mode === 'pinginf'){
+    flushPendingMisses();
+    const m = diagState.statsBuf.match(/(\d+) packets transmitted, (\d+) received[^\n]*?([\d.]+)% packet loss/);
+    const rtt = diagState.statsBuf.match(/rtt min\/avg\/max\/mdev = ([0-9.]+)\/([0-9.]+)\/([0-9.]+)/);
+    if(m){
+      let s = '统计：发送 ' + m[1] + '，接收 ' + m[2] + '，丢包率 ' + m[3] + '%';
+      if(rtt) s += ' ｜ RTT min/avg/max = ' + rtt[1] + ' / ' + rtt[2] + ' / ' + rtt[3] + ' ms';
+      $('diagStat').textContent = s;
+    } else if(diagPingStat.sent > 0){
+      renderPingStat(true);   /* 无命令行统计时按观测序号收尾，并明确末尾静默丢包限制 */
+    } else if(code !== 0){
+      $('diagStat').textContent = '未取得统计（exit=' + code + '）';
+    }
+  }
+}
+$('btnPing').onclick = () => diagStart('ping');
+$('btnPingInf').onclick = () => diagStart('pinginf');
+$('btnTrace').onclick = () => diagStart('trace');
+$('btnCancel').onclick = () => { if(window.Android && window.Android.diagCancel) window.Android.diagCancel(); };
+
+/* 小工具页：子页签切换 */
+document.querySelectorAll('#toolSwitch div').forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll('#toolSwitch div').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    const t = el.dataset.t;
+    $('toolConv').style.display = t === 'conv' ? 'block' : 'none';
+    $('toolMac').style.display = t === 'mac' ? 'block' : 'none';
+    $('toolDiag').style.display = t === 'diag' ? 'block' : 'none';
+    window.scrollTo({top: 0});
+  };
+});
+
+/* 顶部分页切换（三页） */
+const PAGE_MAP = {v4: 'pageV4', v6: 'pageV6', tools: 'pageTools'};
+document.querySelectorAll('.tabs .tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tabs .tab').forEach(x => x.classList.remove('on'));
+    t.classList.add('on');
+    const cur = PAGE_MAP[t.dataset.p];
+    ['pageV4', 'pageV6', 'pageTools'].forEach(id => { $(id).style.display = (id === cur ? 'block' : 'none'); });
+    window.scrollTo({top: 0});
+  };
+});
+
+/* 子网划分折叠 */
+$('subnetHead').onclick = () => $('subnetCard').classList.toggle('collapsed');
+
+/* IPv6 前缀快捷片 & 示例 */
+for(const c of [32,48,56,60,64,96,112,127,128]){
+  const s = document.createElement('span');
+  s.className = 'chip'; s.textContent = '/' + c;
+  s.onclick = () => {
+    const base = $('ip6').value.trim().split('/')[0].trim() || '2001:db8::1';
+    $('ip6').value = base + '/' + c;
+    onInput6();
+  };
+  $('pfxChips').appendChild(s);
+}
+for(const [a, c] of [['2001:db8::1',64],['fe80::1',64],['::1',128],['fd12:3456:789a::1',48],['::ffff:192.168.1.1',96],['2001:2::',48],['2606:4700::1111',32]]){
+  const s = document.createElement('span');
+  s.className = 'chip'; s.textContent = a + '/' + c;
+  s.onclick = () => { $('ip6').value = a + '/' + c; onInput6(); window.scrollTo({top:0}); };
+  $('presets6').appendChild(s);
+}
+let deb6 = null;
+$('ip6').addEventListener('input', () => { clearTimeout(deb6); deb6 = setTimeout(onInput6, 350); });
+
+/* ═══════════════ 交互绑定（IPv4） ═══════════════ */
+function onInput(remember){
+  const r = compute($('ip').value, $('mask').value, false);
+  if(r){
+    lastResult = r;
+    $('resCard').style.display = 'block';
+    render(r);
+    subnetDivide();
+    if(remember) addHist(r);
+  } else {
+    $('resCard').style.display = 'none';
+    lastResult = null;
+    $('subnetSrc').textContent = '';
+    subnetDivide();
+  }
+}
+let deb = null;
+$('ip').addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => onInput(true), 350); });
+$('mask').addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => onInput(true), 350); });
+$('n').addEventListener('input', () => subnetDivide());
+document.querySelectorAll('#modeSwitch div').forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll('#modeSwitch div').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    subMode = el.dataset.m;
+    $('nField').querySelector('label').innerHTML = subMode === 'subnets'
+      ? '需要划分的子网数量 <b id="nHint"></b>'
+      : '每个子网需容纳的主机数 <b id="nHint"></b>';
+    $('n').value = subMode === 'subnets' ? 4 : 50;
+    subnetDivide();
+  };
+});
+
+/* 掩码快捷片 */
+const quickMasks = [8,12,16,20,22,24,25,26,27,28,29,30,31,32];
+for(const c of quickMasks){
+  const s = document.createElement('span');
+  s.className = 'chip'; s.textContent = '/' + c;
+  s.onclick = () => { $('mask').value = String(c); onInput(true); };
+  $('maskChips').appendChild(s);
+}
+/* 示例 */
+const presets = [['192.168.1.100','24'],['10.0.0.5','8'],['172.16.5.9','12'],['8.8.8.8','32'],['169.254.100.7','16'],['224.0.0.5','24']];
+for(const [ip, c] of presets){
+  const s = document.createElement('span');
+  s.className = 'chip'; s.textContent = ip + '/' + c;
+  s.onclick = () => { $('ip').value = ip; $('mask').value = c; onInput(true); window.scrollTo({top:0}); };
+  $('presets').appendChild(s);
+}
+
+/* 初始化 */
+renderHist();
+$('ip').value = '192.168.1.100';
+$('mask').value = '24';
+onInput(true);
+$('ip6').value = '2001:db8::1/64';
+onInput6();
+renderConv();
+renderHist6();
+renderConvHist();
+renderHistM();
+$('geoUpdateStatus').onclick = requestGeoUpdate;
+if(window.Android && window.Android.geoDataInfo){
+  try{ geoUpdateInfo(JSON.parse(window.Android.geoDataInfo())); }catch(e){ $('geoUpdateStatus').textContent = 'GeoLite 数据 · 点击检查更新'; }
+}else{
+  $('geoUpdateStatus').textContent = 'GeoLite 数据已内嵌 · 电脑版不自动联网更新';
+}
+geoInit();
+ouiInit();
+</script>
+</body>
+</html>

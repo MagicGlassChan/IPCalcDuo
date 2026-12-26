@@ -1,0 +1,23 @@
+# Build artifacts
+*.apk
+IPCalcDuo_电脑版_*.html
+build/
+dist/
+
+# Downloaded GeoLite data: fetched and verified by scripts/update_geodata.py
+assets/geo/
+assets/.geo-*/
+
+# Local signing material must never be committed
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Local IDE/tooling state
+.idea/
+.gradle/
+local.properties
+.temp/
+__pycache__/
+*.pyc

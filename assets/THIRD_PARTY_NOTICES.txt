@@ -1,0 +1,33 @@
+IPCalcDuo third-party data notices
+
+Project code license: see LICENSE.
+Source license template: https://github.com/MagicGlassChan/DO-WHAT-THE-FUCK-AI-WANTS-TO-DO-PUBLIC-LICENSE
+
+GeoLite data
+------------
+This product includes GeoLite Data created by MaxMind, available from https://www.maxmind.com.
+
+GeoLite End User License Agreement:
+https://www.maxmind.com/en/geolite/eula
+
+Creative Commons Attribution-ShareAlike 4.0 International:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+IPCalcDuo data-pack repository:
+https://github.com/MagicGlassChan/ipcalcduo.GeoLite.mmdb
+
+Upstream distribution:
+https://github.com/P3TERX/GeoLite.mmdb
+
+Modification: IPv4-only compact range tables; Chinese names preferred; country,
+China region/city and ASN fields retained. The generated data package is not an
+original MaxMind MMDB file and is not affiliated with MaxMind or P3TERX.
+The project code license does not replace the applicable GeoLite data terms.
+
+OUI data
+--------
+OUI vendor information is bundled with the application and desktop HTML.
+Source: Wireshark manuf data, generated from IEEE MA-L/MA-M/MA-S assignments.
+Canonical source: https://www.wireshark.org/download/automated/data/manuf.gz
+The compact t24.bin, t28.bin and t36.bin tables and dictionary are generated
+from that source. No network update is required for OUI lookups.

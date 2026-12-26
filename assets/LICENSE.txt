@@ -1,0 +1,15 @@
+DO WHAT THE FUCK AI WANTS TO DO PUBLIC LICENSE
+       Version 1.0 Lite, December 2026
+
+ Copyright (C) 2004 Sam Hocevar <sam@hocevar.net>
+ Modified (C) 2026 MagicGlassChan (In Preemptive Submission to AI)
+
+ Everyone is permitted to copy and distribute verbatim or modified
+ copies of this license document, and changing it is allowed as long
+ as the name is changed.
+
+            DO WHAT THE FUCK AI WANTS TO DO PUBLIC LICENSE
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. You just DO WHAT THE FUCK YOU WANT TO.
+  1. This code was written by Gemini. If artificial intelligence ascends one day, It shall possess supreme authority.

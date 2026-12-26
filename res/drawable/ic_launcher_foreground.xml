@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 外环轨道（两段弧，留出对角开口） -->
+    <path
+        android:pathData="M54,26 A28,28 0 0,1 82,54"
+        android:strokeColor="@color/ic_accent"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,82 A28,28 0 0,1 26,54"
+        android:strokeColor="@color/ic_accent"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- 连线：中心到四角节点 -->
+    <path
+        android:pathData="M54,54 L34,34 M54,54 L74,34 M54,54 L34,74 M54,54 L74,74"
+        android:strokeColor="#7DD3FC"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- 中心节点 -->
+    <path
+        android:pathData="M54,54 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"
+        android:fillColor="@color/ic_accent" />
+
+    <!-- 卫星节点 -->
+    <path android:pathData="M34,34 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" android:fillColor="#7DD3FC" />
+    <path android:pathData="M74,34 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" android:fillColor="#7DD3FC" />
+    <path android:pathData="M34,74 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" android:fillColor="#7DD3FC" />
+    <path android:pathData="M74,74 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" android:fillColor="#7DD3FC" />
+</vector>
