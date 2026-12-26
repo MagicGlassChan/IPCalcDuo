@@ -1,0 +1,9 @@
+# 字典由 JS 按 \n 解析，Windows 克隆也必须保持 LF，避免厂商名称残留 \r。
+* text=auto eol=lf
+
+*.bin binary
+*.apk binary
+*.jks binary
+*.keystore binary
+*.p12 binary
+*.pfx binary

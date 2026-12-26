@@ -4,21 +4,29 @@
 # 默认先下载并验证最新 GeoLite 数据，再构建 APK。
 # 用法：powershell -ExecutionPolicy Bypass -File .\build.ps1
 # 离线复用已验证数据：.\build.ps1 -SkipGeoUpdate
-# 签名：IPCALCDUO_KEYSTORE / IPCALCDUO_KSPASS / IPCALCDUO_KEYPASS / IPCALCDUO_ALIAS
+# 签名：IPCALCDUO_KEYSTORE / IPCALCDUO_KSPASS / IPCALCDUO_CERT_SHA256 必填
+# 可选：IPCALCDUO_KEYPASS / IPCALCDUO_ALIAS；-VersionName / -VersionCode 用于滚动发布
 # ============================================================
-param([switch]$SkipGeoUpdate)
+param(
+    [switch]$SkipGeoUpdate,
+    [string]$VersionName = '1.9.0',
+    [int]$VersionCode = 9
+)
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
 $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $root '..\.temp\tools\android-sdk' }
 $jdk = if ($env:JAVA_HOME) { $env:JAVA_HOME } else { Join-Path $root '..\.temp\tools\jdk17' }
-$version = '1.9.0'
-$versionCode = 9
+$version = $VersionName
+$versionCode = $VersionCode
+if ($version -notmatch '^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$' -or $versionCode -le 0) {
+    throw '版本名只能包含字母、数字、点、下划线、加号和连字符；versionCode 必须为正整数'
+}
 $outApk = Join-Path $root ('IPCalcDuo_v' + $version + '.apk')
 $ALIAS = if ($env:IPCALCDUO_ALIAS) { $env:IPCALCDUO_ALIAS } else { 'ipcalc' }
 $KSPASS = $env:IPCALCDUO_KSPASS
 $KEYPASS = if ($env:IPCALCDUO_KEYPASS) { $env:IPCALCDUO_KEYPASS } else { $KSPASS }
-$KS = if ($env:IPCALCDUO_KEYSTORE) { $env:IPCALCDUO_KEYSTORE } else { Join-Path $root '..\ipcalc\keystore.jks' }
+$KS = $env:IPCALCDUO_KEYSTORE
 
 if (-not $SkipGeoUpdate) {
     Write-Host '==> [0/8] 拉取并验证最新 GeoLite 数据...'
@@ -58,6 +66,7 @@ if (-not (Test-Path (Join-Path $bt 'aapt2.exe'))) { throw "找不到 build-tools
 if (-not (Test-Path $platform)) { throw "找不到 android.jar：$platform" }
 if (-not (Test-Path -LiteralPath $KS)) { throw '找不到签名密钥。请设置 IPCALCDUO_KEYSTORE；不会自动生成或替换密钥。' }
 if ([string]::IsNullOrEmpty($KSPASS)) { throw '未设置 IPCALCDUO_KSPASS；不会从源码读取或保存明文口令。' }
+if ([string]::IsNullOrEmpty($env:IPCALCDUO_CERT_SHA256)) { throw '未设置 IPCALCDUO_CERT_SHA256；发布构建必须锁定证书指纹。' }
 
 $env:JAVA_HOME = (Resolve-Path $jdk).Path
 $env:IPCALCDUO_KEYPASS = $KEYPASS

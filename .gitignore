@@ -12,7 +12,11 @@ assets/.geo-*/
 *.jks
 *.keystore
 *.p12
+*.pfx
 *.pem
+*.key
+.env
+.env.*
 
 # Local IDE/tooling state
 .idea/

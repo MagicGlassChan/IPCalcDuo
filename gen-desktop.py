@@ -16,6 +16,9 @@ args = parser.parse_args()
 if not args.skip_geo_update:
     subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'update_geodata.py'),
                     '--dest', ASSETS], check=True)
+# 即使跳过联网更新，也必须验证现有 GeoLite，避免把损坏数据嵌入发布文件。
+subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'update_geodata.py'),
+                '--dest', ASSETS, '--verify-only'], check=True)
 
 FILES = [
     'geo/country.bin', 'geo/cn.bin', 'geo/asn.bin', 'geo/asnorg.bin',

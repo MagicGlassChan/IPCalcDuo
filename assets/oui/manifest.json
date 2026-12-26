@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "source": "https://www.wireshark.org/download/automated/data/manuf.gz",
+  "sourceGzipSha256": "a3ced601874c402b97b9b11654c06505e3cd5f4c0e988e868fb67364c2dd84a1",
+  "sourceSha256": "d6921a21f29f4d11b7f50120ce66c41bc49e2c900246003047d298c7ffdcb80d",
+  "counts": {
+    "24": 40538,
+    "28": 6750,
+    "36": 11932
+  },
+  "vendorCount": 34269
+}

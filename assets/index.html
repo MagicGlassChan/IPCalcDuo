@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="author" content="MagicGlassChan">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322D3EE'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui' font-size='25' font-weight='800' fill='%2306202A'%3EIP%3C/text%3E%3C/svg%3E">
 <title>IPCalcDuo</title>
 <style>
 :root{
@@ -639,7 +640,32 @@ function compute(ipStr, maskStr, silent){
   return {ip, cidr, mask, network, broadcast, first, last, total, usable, usableTxt, wildcard};
 }
 
-/* 结果渲染 */
+/* 结果渲染：动态文本统一走 textContent，避免数据包或历史记录被解析为 HTML。 */
+function makeItem(k, v, cls = '', sub = ''){
+  const d = document.createElement('div');
+  d.className = 'item';
+  const key = document.createElement('div');
+  key.className = 'k'; key.textContent = k;
+  const val = document.createElement('div');
+  val.className = 'v' + (cls ? ' ' + cls : ''); val.textContent = v || '—';
+  d.append(key, val);
+  if(sub){
+    const note = document.createElement('div');
+    note.className = 'sub'; note.textContent = sub;
+    d.appendChild(note);
+  }
+  return d;
+}
+function makeHistoryEntry(values){
+  const d = document.createElement('div');
+  d.className = 'hist-item';
+  for(const [cls, value] of values){
+    const span = document.createElement('span');
+    span.className = cls; span.textContent = value;
+    d.appendChild(span);
+  }
+  return d;
+}
 function render(r){
   const g = $('grid');
   g.innerHTML = '';
@@ -659,9 +685,7 @@ function render(r){
     ['运营商', geo && geo.org ? geo.org : '—', 'v', ''],
   ];
   for(const [k, v, cls, sub] of items){
-    const d = document.createElement('div');
-    d.className = 'item';
-    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + (v || '—') + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    const d = makeItem(k, v, cls, sub);
     if(v) d.onclick = () => copyText(v);
     g.appendChild(d);
   }
@@ -772,9 +796,7 @@ function subnetDivide(){
     ['子网数量', fmt(count) + ' 个', 'g', '每个含 ' + fmt(step) + ' 个地址'],
   ];
   for(const [k, v, cls, sub] of info){
-    const d = document.createElement('div');
-    d.className = 'item';
-    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    const d = makeItem(k, v, cls, sub);
     d.onclick = () => copyText(v);
     $('subnetInfo').appendChild(d);
   }
@@ -812,9 +834,7 @@ function renderHist(){
   h.innerHTML = '';
   if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，输入 IP 后自动保存</div>'; return; }
   for(const it of list){
-    const d = document.createElement('div');
-    d.className = 'hist-item';
-    d.innerHTML = '<span class="ip">' + intToIp(it.ip) + '</span><span class="tag">/' + it.cidr + '</span><span class="t">' + it.t + '</span>';
+    const d = makeHistoryEntry([['ip', intToIp(it.ip)], ['tag', '/' + it.cidr], ['t', it.t]]);
     d.onclick = () => { $('ip').value = intToIp(it.ip); $('mask').value = it.cidr; onInput(false); window.scrollTo({top:0, behavior:'smooth'}); };
     h.appendChild(d);
   }
@@ -836,10 +856,8 @@ function renderHist6(){
   h.innerHTML = '';
   if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，输入 IPv6 地址后自动保存</div>'; return; }
   for(const it of list){
-    const d = document.createElement('div');
-    d.className = 'hist-item';
     const ci = it.a.lastIndexOf('/');
-    d.innerHTML = '<span class="ip">' + it.a.slice(0, ci) + '</span><span class="tag">/' + it.a.slice(ci + 1) + '</span><span class="t">' + it.t + '</span>';
+    const d = makeHistoryEntry([['ip', it.a.slice(0, ci)], ['tag', '/' + it.a.slice(ci + 1)], ['t', it.t]]);
     d.onclick = () => { $('ip6').value = it.a; onInput6(); window.scrollTo({top:0}); };
     h.appendChild(d);
   }
@@ -986,9 +1004,7 @@ function render6(r){
     ['接口标识符', iidTxt, iidCls, isEui ? '符合 modified EUI-64 形式；仅凭 IID 无法确认实际来源' : ''],
   ];
   for(const [k, v, cls, sub] of items){
-    const d = document.createElement('div');
-    d.className = 'item';
-    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    const d = makeItem(k, v, cls, sub);
     d.onclick = () => copyText(v);
     g.appendChild(d);
   }
@@ -1058,7 +1074,7 @@ function renderConv(){
   $('convVal').classList.remove('err');
   const raw = $('convVal').value.trim();
   const v = parseFloat(raw);
-  if(raw === '' || isNaN(v) || v < 0){
+  if(raw === '' || !isFinite(v) || v < 0){
     $('convRes').style.display = 'none';
     if(raw !== ''){ hint.textContent = '请输入非负数值'; hint.classList.add('err'); $('convVal').classList.add('err'); }
     return;
@@ -1068,9 +1084,8 @@ function renderConv(){
   const g = $('convGrid'); g.innerHTML = '';
   for(const [name, isByte, mag] of CONV_UNITS){
     const val = fmtRate(bps / unitFactor(isByte, mag));
-    const d = document.createElement('div');
-    d.className = 'item' + (name === convState.unit ? ' cur' : '');
-    d.innerHTML = '<div class="k">' + name + '</div><div class="v ' + (isByte ? 'g' : 'c') + '">' + val + '</div>';
+    const d = makeItem(name, val, isByte ? 'g' : 'c');
+    if(name === convState.unit) d.classList.add('cur');
     const copyV = val + ' ' + name;
     d.onclick = () => copyText(copyV);
     g.appendChild(d);
@@ -1108,9 +1123,7 @@ function renderConvHist(){
   h.innerHTML = '';
   if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，换算后自动保存</div>'; return; }
   for(const it of list){
-    const d = document.createElement('div');
-    d.className = 'hist-item';
-    d.innerHTML = '<span class="ip">' + it.v + ' ' + it.u + '</span><span class="t">' + it.t + '</span>';
+    const d = makeHistoryEntry([['ip', it.v + ' ' + it.u], ['t', it.t]]);
     d.onclick = () => {
       $('convVal').value = it.v;
       convState.unit = it.u;
@@ -1208,9 +1221,7 @@ function onMacInput(){
   }
   const g = $('macGrid'); g.innerHTML = '';
   for(const [k, v, cls, sub] of items){
-    const d = document.createElement('div');
-    d.className = 'item';
-    d.innerHTML = '<div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+    const d = makeItem(k, v, cls, sub);
     d.onclick = () => copyText(v);
     g.appendChild(d);
   }
@@ -1238,10 +1249,8 @@ function renderHistM(){
   h.innerHTML = '';
   if(list.length === 0){ h.innerHTML = '<div class="empty">暂无记录，输入 MAC 后自动保存</div>'; }
   for(const it of list){
-    const d = document.createElement('div');
-    d.className = 'hist-item';
     const disp = it.m.match(/.{1,2}/g).join(':');
-    d.innerHTML = '<span class="ip">' + disp + '</span><span class="t">' + it.t + '</span>';
+    const d = makeHistoryEntry([['ip', disp], ['t', it.t]]);
     d.onclick = () => { $('mac').value = disp; onMacInput(); };
     h.appendChild(d);
   }

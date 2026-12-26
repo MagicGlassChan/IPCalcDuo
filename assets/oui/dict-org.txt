@@ -2037,7 +2037,7 @@ Karam
 EnerLinx.com, Inc.
 BST GmbH
 Toyo-Linx Co., Ltd.
-PacketFront Network Products AB
+Waystream AB
 Novatec Corporation
 HUBER+SUHNER BKtel GmbH
 ProQuent Systems
@@ -8037,7 +8037,7 @@ Benchmark Electronics ( Thailand ) Public Company Limited
 Gulfstream
 Aprius, Inc.
 Silicon Micro Sensors GmbH
-Lookit Technology Co., Ltd
+Shenzhen Zheren Technology Co., Ltd.
 Unigen Corporation
 Goldline Controls
 Zhuhai Raysharp Technology Co.,Ltd
@@ -14736,6 +14736,7 @@ Ramaxel Technology (Shenzhen) limited company
 Shenzhen Phaten Tech. LTD
 niliwi nanjing big data Co,.Ltd
 Aipon Electronics Co., Ltd
+Welink Robotics Technology (Shenzhen) Co., Ltd.
 GuangZhou Hedy Digital Technology Co., Ltd
 Fujian Sanao Technology Co.,Ltd
 Ericsson AB
@@ -14830,6 +14831,7 @@ Flextronics Manufacturing(Zhuhai)Co.,Ltd.
 Skspruce Technologies
 ThinPAD Technology (Shenzhen)CO.,LTD
 Rong-Paisa Electronics Co., Ltd.
+TR Electronic GmbH
 Pensando Systems, Inc.
 Forvia
 iway AG
@@ -14880,6 +14882,7 @@ ISB Corporation
 Tigo Energy
 Tellabs Inc.
 Clover Network, Inc.
+Chengdu Ashining Technology Co.,Ltd.
 Aura Home, Inc.
 Dreamkas Llc
 Guangdong New Pulse Electric Co., Ltd.
@@ -15142,6 +15145,7 @@ Shenzhen Sea Star Technology Co.,Ltd
 Goertek Inc.
 A. S. Thomas, Inc.
 Shenzhen iComm Semiconductor CO.,LTD
+Sichuan Heentai Semiconductor Co.,Ltd.
 Thermo Fisher Scientific Messtechnik GmbH
 Shanghai Mexon Communication Technology Co.,Ltd
 WondaLink Inc.
@@ -15220,6 +15224,7 @@ Qingdao Topscomm Communication Co., Ltd
 Orion Diagnostica Oy
 EbV Elektronikbau- und Vertriebs GmbH
 Shenzhen Fangcheng Baiyi Technology Co., Ltd.
+Hangzhou Ezviz Software Co.,Ltd.
 WiZ
 Beijing Vrv Software Corpoaration Limited.
 Recovision Technology Co., Ltd.
@@ -15424,6 +15429,20 @@ Observator instruments
 Dome Imaging Inc
 Nanjing Qinheng Microelectronics Co., Ltd.
 Ruichi Auto Technology (Guangzhou) Co., Ltd.
+Tdk Sensei
+Tianjin Umore Technology Co.，Ltd.
+RADA Technologies LLC
+Zeindia Tech Pvt Ltd
+Antillion Ltd
+Jiangmen Xiaolu Technology Co., Ltd.
+Ipmatika-Kazakhstan LLP
+Unitrontech
+Freckle Technologies, Inc
+Astralink Technologies Pvt Ltd
+Hefei BOE Vision-electronic Technology Co.,Ltd.
+LambdaConcept
+Shenzhen Jingheng Digital Technology Co., Ltd.
+Depths For Safety international and investment
 MS Sedco
 Digital Telemedia Technology Private Limited
 Shanghai BST Electric Co.,ltd
@@ -15513,6 +15532,7 @@ Wuhan Huagong Genuine Optics Technology Co., Ltd
 Maxio Technology Hangzhou Co., Ltd.
 Canopy Works, Inc.
 A.O. Smith Water Products
+Bouffalo Lab (Nanjing) Co., Ltd.
 Zenovia Electronics Inc.
 Shen Zhen Tenda Technology Co.,Ltd
 Shanghai Prophet Electronic Technology Co.,Ltd
@@ -15555,7 +15575,6 @@ BLiNQ Networks Inc.
 FN-LINK TECHNOLOGY Ltd.
 Verve Energy Technology
 OB Telecom Electronic Technology Co., Ltd
-Hangzhou Ezviz Software Co.,Ltd.
 Ansjer Electronics Co., Ltd.
 Unitend Technologies Inc.
 Genus Power Infrastructures Limited
@@ -15732,6 +15751,7 @@ Shenzhen Sundray Technologies company Limited
 Shenzhen Uvision-tech Technology Co.Ltd
 Vicoretek (Nanjing) Co.,Ltd.
 Cara Systems
+Zhanglian Technology (Shenzhen) Co., Ltd.
 FLECTRON Co., LTD
 Spacelink
 Qorvo Utrecht B.V.
@@ -16061,6 +16081,7 @@ ARCHEAN Technologies
 Zhejiang Uniview Technologies Co.,Ltd.
 BKS GmbH
 Nanjing Jiahao Technology Co., Ltd.
+HavocAI, Inc.
 Dune Hd Ltd
 UCloud Technology Co., Ltd.
 ShenZhen QianHai Comlan communication Co.,LTD
@@ -16135,6 +16156,7 @@ Hisense Electric Co.,Ltd
 Aidin Robotics
 Laon Technology Co., Ltd.
 Shaoxing ShunChuang Technology CO.,LTD
+Shanghai Panelmate Electronics Co.,Ltd
 Elecsys International Corporation
 Wuhan Lingjiu High-tech Co.,Ltd.
 Cap-Tech International Co., Ltd.
@@ -16378,9 +16400,11 @@ Ark Vision Systems GmbH & Co. KG
 StreamLocator
 Kwang Yang Motor Co.,Ltd
 Shenzhen Rui Ying Da Technology Co., Ltd
+Vsora
 Autosar
 Physical Security Interoperability Alliance
 JSC Megapolis-telecom region
+Xvisio Technology（Shanghai）Co.,Ltd.
 UHD Alliance
 NARI Technology Co., Ltd.
 Ficer Technology
@@ -16492,7 +16516,6 @@ Connected Home
 Neotech
 Terasic Technologies Inc.
 Shenzhen Tencent Computer System Co., Ltd.
-Bouffalo Lab (Nanjing) Co., Ltd.
 Vitek Industrial Video Products, Inc.
 Coriant GmbH
 3bumen.com
@@ -16920,6 +16943,7 @@ Viettel Group
 KOSTAL Industrie Elektrik GmbH
 Shenzhen Vsun Communication Technology Co., Ltd.
 Smnd
+Qingdao Hisense Mobile Communication Technology Co.,Ltd
 Shenzhen z-router Technology Co., Ltd
 Shenzhen Ecsino Tecnical Co. Ltd
 Hutek Co., Ltd.
@@ -16966,6 +16990,7 @@ DASAN Network Solutions
 GEMUE Gebr. Mueller Apparatebau
 PentronicAB
 Innovative Converged Devices Inc
+BroadLink (Hangzhou) Technology Co., Ltd.
 Tekelek Europe Ltd
 sonoscape
 Rcc Time Co.,Limited
@@ -17167,6 +17192,7 @@ ASTI India Private Limited
 SOXAI Inc.
 Beijing Sinoix Communication Co., LTD
 Digita
+Feitian Technologies Co., Ltd
 Shenzhen Holatek Co.,Ltd
 Humax Networks
 PBR electronics GmbH
@@ -17254,6 +17280,7 @@ Spire Payments
 Smartmatic Corp
 Athena
 IgniteNet
+Neuron Industries
 Tri plus grupa d.o.o.
 Realplay Digital Technology(Shenzhen) Co.,Ltd
 Hefei Toycloud Technology Co.,ltd
@@ -17647,6 +17674,7 @@ Fiberroad Technology Co., Ltd.
 Resus Industries
 PIN SHANG LED Co., LTD.
 Cita Smart Solutions Ltd
+Rittal North America, LLC
 Guangzhou Aoshi Electronic Co.,Ltd
 Itron Inc
 Shenzhen SEI Robotics Co.,Ltd
@@ -17701,6 +17729,7 @@ Ruio telecommunication technologies Co., Limited
 Delta Mobile Systems, Inc.
 Zhejiang Wellcom Technology Co.,Ltd.
 Microsoft Mobile Oy
+Shenzhen Bilian Electronic Co.,Ltd
 Siemens AG, Automations & Drives,
 Piciorgros GmbH
 Ubiquitous Communication Co. ltd.
@@ -17738,6 +17767,7 @@ Availink, Inc.
 Vantiva Connected Home - Subcomponents
 Shenzhen Jinhengjia Electronic Co., Ltd.
 Hongshan Information Science and Technology (HangZhou) Co.,Ltd.
+hanshow America Inc.
 Guangzhou BaoLun Electronics Co., Ltd
 Glintt Tes S.A.
 Fink Telecom Services GmbH
@@ -17935,7 +17965,7 @@ Pronyx Trading Llc
 Top-Access Electronics Co Ltd
 Mios Elettronica Srl
 Moduel AB
-Web Sensing LLC
+TigerByte Cyber Inc.
 Treeview Co.,Ltd.
 GE Lighting
 Mediplan Limited
@@ -18161,6 +18191,7 @@ Biamp
 OrCam Technologies
 CREW by True Rowing, Inc.
 Hi-Tech.Org
+Hegel Music System AS
 Hoval Aktiengesellschaft
 Automatic Bar Controls Inc.
 HAN Networks Co., Ltd
@@ -18272,6 +18303,7 @@ Yu Jeong System, Co.Ltd
 Grabango Co
 3Nod Multimedia(Shenzhen)Co.,Ltd
 OOSIC Technology CO.,Ltd
+E-Flops Llc
 Asia Optical Co., Inc.
 Ivy Biomedical
 Wasion Group Ltd.
@@ -18457,6 +18489,7 @@ Video Electronics Standards Association
 Kevcom Llc
 Genesis
 Wootware Computers (Pty) Ltd
+Supracontrol d.o.o.
 Shenzhen Longsys Electronics Co.,Ltd.
 Cirrus Data Solutions, Inc
 NewCoSemi(Beijing) Technology Co., Ltd
@@ -19342,6 +19375,20 @@ Cte
 Dyson Limited
 Iffu
 Ming Hong Technology (Shen Zhen) Limited
+Guangzhou Felicity Solar Technology Co., Ltd
+Fasetto, Inc
+Zenali Innovative Technologies Private Limted
+Triorail Bahnfunk GmbH
+Cicor Romania Srl
+Brown Bear Technologies, LLC.
+Shenzhen Simap Electronic Technology Co., Ltd.
+Shenzhen RimeLynx Technology Co., Ltd.
+Shenzhen Xiaohu Xingtong Technology Co., Ltd.
+SMOAD Networks Private Limited
+BAIRY KOREA Co.,Ltd.
+Witine Limited
+Nanjing Jingyi Power New Energy Co.,Ltd
+Oy Halton Group Ltd.
 DualShine Technology(SZ)Co.,Ltd
 Innolight Technology Corporation
 Invictus-AV
@@ -19442,6 +19489,7 @@ UGENE SOLUTION inc.
 Cohesity Inc
 Union Pacific Railroad
 Everysight LTD.
+Armstrong International, Inc.
 Dts Elektronik San. Tic. Ltd. Sti.
 B-Link Electronic Limited
 Desay Electronics(Huizhou)Co.,Ltd
@@ -19662,6 +19710,7 @@ Shenzhen Huidu Technology Co., Ltd.
 Woodstream Corporation
 Homa B.V.
 sas de la Halle aux Fours
+Last Lock Inc
 Miwa Lock Co.,Ltd.
 Applied Materials
 GoCodeIT Inc
@@ -20239,7 +20288,6 @@ Euclid Laboratories, Inc.
 Raster Vision Ltd
 TGW Mechanics GmbH
 Symeo GmbH
-Feitian Technologies Co., Ltd
 1Verge Internet Technology (Beijing) Co., Ltd.
 Edgewater Networks Inc
 Groq
@@ -20316,7 +20364,6 @@ Beijing HTSmartech Co.,Ltd
 Uzushio Electric Co.,Ltd.
 Guangdong Homecare Technology Co.,Ltd.
 Plasma Cloud Limited
-Shenzhen Bilian Electronic Co.,Ltd
 EnerAccess inc
 iBASE Gaming Inc
 t-mac Technologies Ltd
@@ -20604,7 +20651,6 @@ Baoruh Electronic Co., Ltd.
 ELL-IoT Inc
 Proteus Digital Health
 Newport Corporation
-BLU Products Inc.
 Airios
 Source Chain
 Xia Men UnionCore Technology LTD.
@@ -20738,9 +20784,18 @@ DarkVision Technologies Inc.
 Saab Seaeye Ltd
 Hello Inc.
 Foshan VIOMI Electric Appliance Technology Co. Ltd.
+DataByte Storage Technology
+Shenzhen Dangzhi Technology Co., Ltd.
+Data Knox Dms Private Limited
+Xieneix LLC
 Lvt
+Sst Automation Co.,Ltd
+Certaintek Co.,Ltd.
 Entrust Security UK Limited
+BackburnerLabs
+Swegon ILTO Oy
 Vasco Electronics S.A.
+Shenzhen Xiangyou IoT Co.,Ltd.
 S.A. Sistel
 Wayties, Inc.
 Haivision Network Video
@@ -20864,6 +20919,7 @@ Daisen Electronic Industrial Co., Ltd.
 CC&C Technologies, Inc
 Institute of microelectronic applications
 Zhongge Smart Technology(Shanghai) Co., Ltd
+Phyplus Technology (Shanghai) Co., Ltd
 Syntech (Hk) Technology Limited
 Hunan Guoke supercomputer Technologu Co.,LTD
 Bergische Ingenieure GmbH
@@ -21073,7 +21129,6 @@ Wilderness Labs Inc.
 Nextivity
 Zhejiang Send Intelligent Technology,Ltd
 HuBDIC CO.,LTD
-Phyplus Technology (Shanghai) Co., Ltd
 Estech Co.,Ltd
 Hns
 Taiwan Shin Kong Security Co., Ltd
@@ -21231,6 +21286,7 @@ Zhongshan Readboy Electronics Co.,Ltd
 Juni Korea Co., Ltd
 Linkflow Co., Ltd.
 Polytec GmbH
+StorMagic Ltd
 Chengdu Phycom Tech Co., Ltd.
 PowerComm Solutions LLC
 Jiangsu Viscore Technologies Co.,Ltd
@@ -21239,6 +21295,7 @@ Schrack Seconet Care Communication GmbH
 ViVOtech, Inc.
 Dell Technologies
 SDJ Technologies, Inc.
+NUU, Inc.
 CombiQ AB
 STORDIS GmbH
 cheilelectric
@@ -21274,6 +21331,7 @@ Morio Denki Co., Ltd.
 global moisture management system
 SiboTech Automation Co., Ltd.
 WOORI SYSTEMS Co., Ltd
+Skylink Next Global Private Limited
 Gerdes Aktiengesellschaft
 Kinion Technology Company Limited
 Fibocom Wireless Inc.
@@ -22161,7 +22219,6 @@ Rivercity Innovations Ltd.
 Shanghai Jupper Technology Co.Ltd
 EAX Labs s.r.o.
 Enabler Ltd.
-Armstrong International, Inc.
 Woods Hole Oceanographic Institution
 Savroni̇k Elektroni̇k
 European Synchrotron Radiation Facility
@@ -23769,7 +23826,7 @@ Embest Technology Co., Ltd
 MCQ TECH GmbH
 Muuntosähkö Oy - Trafox
 Position Imaging
-Pneumax S.p.A.
+Pneumax Spa
 Omsk Manufacturing Association named after A.S. Popov
 Environexus
 Newshine
@@ -24768,6 +24825,7 @@ Fixstars Corporation
 System-on-Chip engineering
 Cuav
 Cheerzing Communication(Xiamen)Technology Co.,Ltd
+Llc "Rza Energy"
 Lenovo Mobile Communication (Wuhan) Company Limited
 Fujian Landi Commercial Technology Co., Ltd.
 Quext, LLC
@@ -25059,6 +25117,7 @@ UltraClenz, LLC
 TBT Inc.
 Panascais ehf.
 Millennium Group, Inc.
+Sichuan Changhong Electric Co Ltd
 Zurn Industries LLC
 LivEye GmbH
 Chengdu Shiketong Technology Co.,Ltd
@@ -25293,6 +25352,7 @@ Dilon Technologies
 Open Compute Project
 McDowell Signal Processing, LLC (dba McDSP)
 TePS'EG
+Mirai Speaker Inc.
 Orange
 European Telecommunications Standards Institute
 Rosenberger Hochfrequenztechnik GmbH & Co. KG
@@ -25408,10 +25468,12 @@ Cocoon Alarm Ltd
 ENMAS GmbH
 Network Optix, Inc.
 PayRange Inc.
+Synaptics Incorporated.
 Phytrex Technology Corp.
 Control Concepts, Inc.
 Z'Sedai Kenkyusho Corporation
 Jinmuyu Electronics Co., Ltd.
+Shenzhen Enrigin Technology Co. ,Ltd.
 Nortec
 Shenzhen Hikeen Technology CO.,LTD
 Glen Dimplex Nordic as
@@ -25738,6 +25800,7 @@ Kyynel
 IRCO Sistemas de Telecomunicación S.A.
 RayTight
 Freescale Semiconductor (China) Ltd.
+Shanghai Freedom-chips Microelectronics Co.,Ltd
 Unidis
 Shelly Europe LTD
 Greyware Automation Products, Inc
@@ -25803,6 +25866,7 @@ Demant Enterprise A/S
 Beijing Sankuai Online Technology Co.,Ltd
 Ablelink Electronics Ltd
 Easy Soft TV Co., Ltd
+Accton Technology Corporation USA
 Coho Data, Inc.,
 DVR C&C Co., Ltd.
 ffly4u
@@ -25900,6 +25964,7 @@ Gnodal Ltd
 APS Networks GmbH
 C3Po S.A.
 Incognito Software Systems Inc.
+Shanghai Qinyun Electronic Technology Co., Ltd.
 LG Electornics
 ShenZhen IDWELL Technology CO.,Ltd
 Fairphone
@@ -26225,6 +26290,7 @@ Beijing Unigroup Tsingteng Microsystem Co., LTD.
 Suzhou Xingxiangyi Precision Manufacturing Co.,Ltd.
 HYFIX Spatial Intelligence
 Brighten Controls LLP
+H Nu Pty Ltd
 Dunasys Ingenierie
 Intown Co., Ltd.
 TaskUnite Inc. (dba AMPAworks)
@@ -26344,9 +26410,9 @@ Lsi
 AW-SOM Technologies LLC
 INVENTIS S.r.l.
 ikan International LLC
+Hyperion Hybrid Imaging Systems GmbH
 CEI Ptd Ltd
 Indra Heera Technology LLP
-Pneumax Spa
 Beijing Zhenlong Technology Co.,Ltd.
 ASW-ATI Srl
 Timebeat.app Ltd
@@ -26361,19 +26427,20 @@ WITCON Co., Ltd.
 Infosoft Digital Design and Services P L
 NodeUDesign
 Hefei EverACQ Technology Co., LTD
+ArgusEye Tech. INC
 Harvest Technology Pty Ltd
 Retronix Technology Inc.
 Yulista Integrated Solution
 Navtech Radar Ltd.
 Beijing Tongtech Technology Co., Ltd.
 Vigor Electric Corp.
+Shenzhen Enatel Electronics Co,ltd.
 Yuval Fichman
 Altronics Distributors Pty Ltd
 Vissavi sp. z o.o.
 SDELcc
 Inaba Techno Evolution Co.,Ltd
 Btec Industrial Instrument Sdn. Bhd.
-ChamSys
 Langfang ENN lntelligent Technology Co.,Ltd.
 Zhongrun Xinchan (Beijing) Technology Co., Ltd
 Carehawk
@@ -26555,6 +26622,7 @@ XTEC Industries Pte Ltd
 Veinland GmbH
 Ultrasonic Engineering Co., Ltd.
 Chakra Technology Ltd
+SEVENSTAX GmbH
 TeraDiode / Panasonic
 Sysn
 Contralto Audio Srl
@@ -26568,6 +26636,7 @@ Polar Bear Design
 Ubotica Technologies
 Mark Roberts Motion Control
 Sonora Network Solutions
+DataCatcher
 Qualitrol LLC
 Invisense AB
 Switch Science, Inc.
@@ -26606,6 +26675,7 @@ Trineo Systems Sp. z o.o.
 DEUTA Controls GmbH
 Nexet Llc
 Rheingold Heavy LLC
+European Engineering & Consultancy Ltd
 Hubris Technologies Private Limited
 Scanmeg
 Lotec Teknoloji Limited Sirketi
@@ -26617,6 +26687,7 @@ Kyushu Keisokki Co.,Ltd.
 Systec Designs BV
 Mediashare Ltd
 Paul Tagliamonte
+Fah Tech Co.,Ltd
 Denso Manufacturing Tennessee
 Dongguan Ritian Communication Technology Co., Ltd.
 Korea Electric Vehicle Infra Technology
@@ -26645,6 +26716,7 @@ Yslab
 Urbidermis, S.L. (VAT ESB66435017)
 Tango Tango
 Multilane Inc
+BRX Sistemas Indústria e Comércio LTDA
 All Points Broadband
 Borrell USA Corp
 Xiamen Zhixiaojin Intelligent Technology Co., Ltd
@@ -26696,7 +26768,7 @@ Chipscape Security Systems
 SPEKTRA Schwingungstechnik und Akustik GmbH Dresden
 The Exploration Company
 BnB Information Technology
-Supracontrol d.o.o.
+Quick Algorithm Analytics S.r.l.
 Surya Electronics
 Cambrian Works, Inc.
 Actelser S.L.
@@ -26705,6 +26777,7 @@ Antara Technologies
 Yu Yan System Technology Co., Ltd.
 Plum sp. z.o.o.
 Uisee(Shanghai) Automotive Technologies Ltd.
+Wicher Digital Technik Helmut Wicher e.K.
 Anda Telecom Pvt Ltd
 broadtek
 techone system
@@ -26762,6 +26835,7 @@ Missing Link Electronics, Inc.
 Eb Neuro Spa
 Soca Technology Co., Ltd.
 Vismes sarl
+Shenzhen Yahboom Technology Co.,Ltd.
 Longhorn lntelligent Tech Co.,Ltd.
 Hupi
 Samson Co.,Ltd.
@@ -26787,6 +26861,7 @@ astTECS Communications Private Limited
 ZTZ Services International
 Smart Monitoring Innovations Private Limited
 Innovative Industries
+Cailabs
 North Building Technologies Limited
 Haoyu Intelligent Technonlogy
 Carestream Healthcare International Company Limited
@@ -26795,6 +26870,7 @@ Dan Smith LLC
 Securico Electronics India Ltd
 DTDS Technology Pte Ltd
 Griffyn Robotech Private Limited
+Modulair design BV
 Emri
 Nuvation Energy
 Renukas Castle Hard- and Software
@@ -26802,6 +26878,7 @@ Schippers Europe BV
 Circuit Solutions
 Eers Global Technologies Inc.
 Ventionex Innovations Sdn Bhd
+Crane Nuclear
 Automation Displays Inc.
 Staco Energy Products
 BSTsecurity
@@ -26824,11 +26901,12 @@ Daniele Saladino
 Smart Radar System, Inc
 Shenzhen Gw Technology Co.,Ltd
 TELE Haase Steuergeräte Ges.m.b.H
+Seisgadget Ltd.
 JS Tech Co., Ltd.
 MP-SENSOR GmbH
 CloudRAN.ai
 Aski Industrie Elektronik GmbH
-Pdw
+Performance Drone Works
 SIPazon AB
 Seongwon Eng Co.,Ltd
 Boeing India Private Limited
@@ -26866,6 +26944,7 @@ Smart Dynamics SIA
 NPO ECO-INTECH Ltd.
 ISDI Ltd
 Guoqing (shangdong) Information Technology Co.,Ltd
+BlueSpace TECHNOLOGY SA
 SAKURA SEIKI Co., Ltd.
 SpectraDynamics, Inc.
 3Egreen tech. Co. Ltd.
@@ -26880,9 +26959,11 @@ Inspinia Technology s.r.o.
 Tirasoft Technology
 CommBox Pty Ltd
 Delta Computers LLC.
+Condor Elektronik Scharco GmbH
 Kinney Industries, Inc
 Versabyte Data Systems Pvt Ltd
 Aktiebolag Solask Energi
+G.O. Engineering GmbH
 TAKAHATA PRECISION Co., LTD.
 Suzhou Motorcomm Electronic Technology Co., Ltd
 Teq Diligent Product Solutions Pvt. Ltd.
@@ -26914,6 +26995,7 @@ Sterna Security Devices Pvt Ltd
 Nv Bekaert Sa
 HD Link Co., Ltd.
 CMC Applied Technology institute
+OPGAL Systems Ltd.
 Jiangsu Yi Rong Mstar Technology Ltd.
 Forward Edge.AI
 Eagle Harbor Technologies, Inc.
@@ -26943,6 +27025,7 @@ Csiro
 ibg Prüfcomputer GmbH
 Hangzhou EasyXR Advanced Technology Co., Ltd.
 Embeddded Plus Plus
+Di-Nikko Engineering Co., Ltd.
 Gyros Protein Technologies AB
 Europe Trade
 Thunder Data Taiwan Co., Ltd.
@@ -27009,6 +27092,7 @@ Engelmann Sensor GmbH
 Alpha-Omega Technology GmbH & Co. KG
 Harik Tech
 IoT Water Analytics S.L.
+CU Medical Systems, Inc.
 inmediQ GmbH
 Fit
 Pionierkraft GmbH
@@ -27048,10 +27132,12 @@ Zengar Institute Inc
 Jiangsu Ruichi Broadcom Communications Technoligy Co., Ltd.
 Nexion Data Systems P/L
 Nstek Co., Ltd.
+SpinDrive Oy
 delResearch, LLC
 Adasky Ltd.
 Nebero Systems Private Limted
 Epigon spol. s r.o.
+ATrack Technology Inc.
 Hangzhou Huasu Technology CO., LTD.
 M/S Milind Ramachandra Rajwade
 Artome Oy
@@ -27059,6 +27145,7 @@ Celestica Inc.
 ZER01CHI Corporation
 Antai technology Co.,Ltd
 GMV Aerospace and Defence SAU
+LLC Trikom
 ehoosys Co.,LTD.
 Video Network Security
 Zkteco Europe
@@ -27081,6 +27168,7 @@ OpenPark Technologies Kft
 Coral Infratel Pvt Ltd
 CITSA Technologies Private Limited
 DevRay IT Solutions Private Limited
+Shanghai Univista Industrial Software Group Co.,Ltd.
 Systel Inc
 Meiji Electric Industry
 American Energy Storage Innovations
@@ -27108,6 +27196,7 @@ HME Co.,ltd
 Atm Llc
 VMA GmbH
 Maysun Corporation
+Suruga Seiki Co.,Ltd.
 Senso2Me Nv
 Connection Systems
 Otis Technology and Development(Shanghai) Co., Ltd.
@@ -27115,8 +27204,10 @@ Mds Tech
 Accemic Technologies GmbH
 OTMetric
 Timegate Instruments Ltd.
+Eldex Corporation
 FemtoTools AG
 XSENSOR Technology Corp.
+Entron Technology (Shanghai) Inc.
 E Vision India Pvt Ltd
 Axid System
 Neosem Inc.
@@ -27218,6 +27309,7 @@ Nav Wireless Technologies Pvt. Ltd.
 Gentec inc.
 JSE s.r.o.
 ENA Solution
+Ynerlab
 Tmy Technology Inc.
 NARI TECH Co., Ltd
 Longoo Limited
@@ -27229,6 +27321,7 @@ MDI Industrial
 Copper Connections Ltd
 American Edge IP
 National Control Devices, LLC
+Sensia Solutions,S.L.
 Cinetix Srl
 H&abyz
 Genesis Technologies AG
@@ -27237,6 +27330,7 @@ Asml Us, Lp
 BOZHON Precision Industry Technology Co.,Ltd
 Shenzhen Qunfang Technology Co., LTD.
 Ibeos
+Vites GmbH
 Viewpixel Pvt. Ltd.
 MYIR Electronics Limited
 Ashton Bentley Collaboration Spaces
@@ -27295,6 +27389,7 @@ H2Ok Innovations
 SPIT Technology, Inc
 Rejås of Sweden AB
 Computer Express LLC
+Visioncore
 Temcoline
 Lorenz GmbH & Co. KG
 Autark GmbH
@@ -27341,6 +27436,7 @@ xTools Inc.
 Hangzhou Jingtang Communication Technology Co.,Ltd.
 Advanced Mechatronics GmbH
 Karman
+Falco Systems LLC
 Böckelt GmbH
 Stercom Power Soltions GmbH
 Makel Elektrik Malzemeleri A.Ş.
@@ -27364,8 +27460,10 @@ Sotech Development Pvt. Ltd.
 Möbus Engineering GmbH
 ePlant, Inc.
 Skymira
+Vardaan Electronics Industries Pvt. Ltd.
 Wuxi Tongyuan Electrical Technology Co., Ltd.
 Exypnos - Creative Solutions LTD
+Sanchar Link Telecom Pvt Ltd
 METRONA-Union GmbH
 Ci Systems Israel Ltd
 Metroval Controle de Fluidos Ltda
@@ -27388,6 +27486,7 @@ Intenseye Inc.
 Automatic Pty Ltd
 Napino Continental Vehicle Elctronics Private Limited
 Ringtail Security
+Srgnxt Llp
 WENet Vietnam Joint Stock company
 ACSL Ltd.
 AMC Europe Kft.
@@ -27396,6 +27495,7 @@ Zing Communications Inc
 RT Vision Technologies PVT LTD
 Joust Security Inc.
 Dongguan Gago Electronics Co.,Ltd
+Superb Optotronics Ltd.
 NuGrid Power
 Fujian Satlink Electronics Co., Ltd
 GPHY inc.
@@ -27405,6 +27505,7 @@ Saarni Cloud Oy
 Wallenius Water Innovation AB
 Simply Embededded Inc
 Babtel
+ON LX Limited
 EkspertStroyProekt
 UniPOS EOOD
 Prosys
@@ -27503,6 +27604,7 @@ Fujian ONETHING Technology Co.,Ltd.
 Rsc
 Plug Power
 Skylark Lasers
+Foshan Xizhaode Technology Co., Ltd.
 dream DNS
 Safepro AI Video Research Labs Pvt Ltd
 Fell Technology AS
@@ -27517,6 +27619,7 @@ Framatome Inc.
 Arcvideo
 Eltvor Instruments
 Tri-light Wuhan Electronics Technology Co.,Ltd
+Safie Vietnam Co., Ltd.
 HomyHub SL
 M2M craft Co., Ltd.
 Quanxing Tech Co.,LTD
@@ -27587,6 +27690,7 @@ Mas Technology
 Geolux
 Blackline Systems Corp.
 Technologies Bacmove Inc.
+Brandeis Technologies s.r.o
 Genius Sports SS LLC
 Sirius LLC
 Triumph SEC
@@ -27638,6 +27742,7 @@ Flextroincs International (Taiwain Ltd
 Inex Technologies
 AK Automation
 SGi Technology Group Ltd.
+Jean Lutz Sa
 iCE-Intelligent Controlled Environments
 Spacee
 EPC Energy Inc
@@ -27697,6 +27802,7 @@ Embedded Designs Services India Pvt Ltd
 Fingoti Limited
 European Telecommunication International Kft
 The Signalling Company
+Tfe
 Canway Technology GmbH
 Kova, Corp.
 Sl Usa, Llc
@@ -27762,6 +27868,7 @@ Advent Diamond
 Groundtruth Ltd
 ADiCo Corporation
 Viettel High Tech
+Mobile Technologies Inc
 Arktron Electronics
 Falling Edge Technology Ltd
 Hunan Oushi Electronic Technology Co.,Ltd
@@ -27860,6 +27967,7 @@ Teletech Services
 ThermoG Limited
 Shenzhen Forddok Technology Co., Ltd
 Daedalean AG
+Bec Technologies Inc.Taiwan Branch
 Algazira Telecom Solutions
 San Telequip (P) Ltd.,
 Trivedi Advanced Technologies LLC
@@ -27882,6 +27990,7 @@ Shenzhen Guangwen Industrial Co.,Ltd
 Dongguan Pengchen Earth Instrument CO. LT
 Ashinne Technology Co., Ltd
 Sunair Electronics
+Hemona Electroacoustics Private Limited
 Chemi-Con
 Changzhou MITO electronics Technology Co;LTD
 Plura
@@ -27911,6 +28020,7 @@ VOOST analytics
 Actronika SAS
 Harbin Digital Economy Development Co.,Ltd
 Stanley Black & Decker Engineered Fastening (Nantong) Co., Ltd.
+Linglume (Shanghai) Technology Co., Ltd
 Baldwin Jimek AB
 Beijing BITMC Technology co.Ltd
 Smart Solution Inc.
@@ -27920,6 +28030,7 @@ CS-Tech s.r.o.
 Mcs Innovation Pvt Ltd
 ADL Systems
 OnDis Solutions Ltd
+Immutable Synergy
 Xlera Solutions, LLC
 Sichuan Huacun Zhigu Technology Co.,Ltd
 Lynkx
@@ -27934,12 +28045,15 @@ Sonendo Inc
 Mediaport Systems Ltd
 Sigma Defense Systems LLC
 Uncommon Group Inc
+Jonas services, s.r.o.
 Northwest Central Indiana Community Partnerships Inc dba Wabash Heartland Innovation Network (WHIN)
 LonTen Technology（BeiJing）Co.,LTD.
 Novatera(Shenzhen)Technologies Co.,Ltd.
+GVision Italia S.r.l.
 OmniBuds Ltd
 Faust ApS
 IoTSecure, LLC
+Shenzhen Invincible Four Season Technology Co., Ltd
 Advantor Corporation
 Texi AS
 Nagy Márton Jozsef e.v.
@@ -27990,6 +28104,7 @@ General Dynamics IT
 Rpg Informatica, S.A.
 Suzhou Deyi Automotive Electronics Co., Ltd.
 Seorim Technology
+Nexwave Networks OU
 INFOSTECH Co., Ltd.
 Fly Electronic (Shang Hai) Technology Co.,Ltd
 Digitalwan
@@ -28293,6 +28408,7 @@ Shanghai AMP&MOONS'Automation Co.,Ltd.
 Linak A/S
 Jiangsu Kangjie Data Co., Ltd.
 Guiyag Electrlcal Control Equipment Co.,Ltd
+InnoCAT Ltd.
 Hagenuk Marinekommunikation GmbH
 Nanomegas
 Apex Tool Group GmbH & Co OHG
@@ -28392,6 +28508,7 @@ Accutron Instruments Inc.
 Cannice
 Beijing Splendidtel Communication Technology Co,. Ltd
 PNetworks Electronics Information
+Shenzhen Hailingwei Electronics Co.,Ltd
 Gheo Sa
 Sisnet Co., Ltd
 Naver
@@ -28577,6 +28694,7 @@ Seoul Electronics&Telecom
 Surveillance Pro Corporation
 Infinique Worldwide Inc
 Surfilter Network Technology Co., Ltd.
+Zabidou Pty Ltd
 EAGET Innovation and Technology Co., Ltd.
 Beamex Oy Ab
 Oetiker Schweiz AG
@@ -28874,6 +28992,7 @@ MCS Micronic Computer Systeme GmbH
 Comarch S.A.
 Fujian Youyike Technology Co.,Ltd
 VVDN Technologies Pvt Ltd
+Shenzhen Jielong Storage Technology Co., Ltd
 Shenzhen 10Gtek Transceivers Co., Limited
 Phicomm (Sichuan) Co.,Ltd.
 Sva Technologies Co.Ltd
@@ -28935,6 +29054,7 @@ Jazwares LLC
 Act.Co.Ltd
 Ericsson - North America
 OTEC(Shanghai)Technology Co.,Ltd.
+Newracom Inc.
 InfoCore Co.,Ltd.
 Shenzhen Rundian Innovation Technology Co., Ltd.
 NuCOMM International Ltd.
@@ -29262,6 +29382,7 @@ Beijing Huacan Electronics Co., Ltd
 Nj System Co.,Ltd
 Cashmaster International Limited
 Rancore Technologies Private Limited
+Cirrus Logic International Semiconductor Ltd
 BoxLock, Inc.
 ASMedia Technology Inc.
 Vialis BV
@@ -29904,6 +30025,7 @@ Jovision Technology Co., Ltd.
 Lucid Motors
 Greenliant
 Smak Tecnologia e Automacao
+Dongguan Edifier Esports Technology Co.,Ltd.
 Baycity Technologies Ltd
 Solidigm Technology
 Peerless AV
@@ -30076,6 +30198,7 @@ ISis ImageStream Internet Solutions, Inc
 Lanbowan Technology Ltd.
 E-Fuel Corporation
 Fujian Fucan Wecon Co Ltd
+TSN Lab, Inc.
 STEMMER IMAGING GmbH
 GNH Software India Private Limited
 Butlr Technologies, Inc.
@@ -30107,6 +30230,20 @@ Adler ELREHA GmbH
 Bionime
 GOEFER, Inc.
 Senseit
+Chengdu Zhongchuang Chengye Technology Co., Ltd.
+NSComm Technology Limited
+Mb Srl
+Rongmeng Yueshi (Shanghai) Sports Technology Co., Ltd.
+LANDERT Group AG
+Ganzhou Lingganxin Technology Co., Ltd.
+Shenzhen Macloud Intelligent Technology Co.,Ltd
+ShenZhen Rti-Tek co., Ltd.
+FlexHome.Energy GmbH
+Suzhou Inovance Automotive Co.,Ltd
+Henan Yuxin Precision Technology Co.,Ltd
+Esavvo International Limited
+AMKmotion GmbH + Co. KG
+HighFinesse Laser and Electronic Systems GmbH
 EM-Tech
 Ivk-Sayany
 LOWOTEC GmbH
@@ -30386,6 +30523,7 @@ Shanghai SYH Technology CO.,LTD
 Petatel Inc.
 Kinova
 SEMA Electronics(HK) CO.,LTD
+Guangzhou Haoyang Electronic Co., Ltd.
 Centro Sicurezza Italia SpA
 Htel
 Aeonsemi, Inc.
@@ -30396,6 +30534,7 @@ Keen High Holding(HK) Ltd.
 Oriental Motor Co., Ltd.
 Nesys
 Apption Labs Limited
+Shenzhen Inovance Technology Co.,Ltd
 Guangzhou Horizontal Information & Network Integration Co. Ltd
 Magneti Marelli Slovakia s.r.o.
 Sweda Informatica Ltda
@@ -30408,6 +30547,7 @@ Raspberry Pi Foundation
 Parker Hannifin Manufacturing (UK) Ltd
 Blaster Tech
 EFR Europäische Funk-Rundsteuerung GmbH
+Sllink
 CMS Electracom
 Road-Track Telematics Development
 Suzhou Comay Information Technology Co., LTD
@@ -30875,6 +31015,7 @@ Yoshiki Electronics Industry Ltd.
 LLC "NTC Rotek"
 Beijing Xiaoyuer Technology Co. Ltd.
 Zenitel GB Ltd
+Baovix Technology Co.,Ltd
 ZPA Smart Energy a.s.
 Automatic Systems
 Shanghai Lynuc Cnc Technology Co.,Ltd
@@ -31236,6 +31377,7 @@ UBITRON Co.,LTD
 Fränkische Rohrwerke Gebr. Kirchner GmbH & Co. KG
 Suzhou SmartChip Semiconductor Co., LTD
 Halfa Enterprise Co., Ltd.
+Lyntera Singapore Pte. Ltd.
 eZEX corporation
 Hunting Innova
 Toshiba TEC Corporation Inc
@@ -31444,6 +31586,7 @@ EmOne (Thailand) Co.,Ltd.
 Advanced TS Migrations, Co
 Bobi
 Allen Organ Company
+bluedotlink
 Mobilitie
 Lexar Electronics(Shenzhen) Co.,Ltd.
 Tianjin Ronghui microelectronics Technology Co., Ltd.
@@ -32196,6 +32339,7 @@ SY Electronics Ltd
 Suzuken
 DEV Tecnologia Ind Com Man Eq LTDA
 Silicon Valley Global Marketing
+Hutchison International
 Hangzhou Xueji Technology Co., Ltd.
 Cognitas Technologies, Inc.
 Proxis, spol. s r.o.
@@ -32311,6 +32455,7 @@ Giantec Semiconductor Inc
 IDFone Co., Ltd.
 Shenzhen 3SNIC information technology company Limited
 Farpointe Data, Inc.
+PDQ Industries LLC
 LG Uplus
 Sesam GmbH
 OSNexus
@@ -32364,6 +32509,11 @@ Kuantech (Cambodia) Corporation Limited
 nami.ai
 Hangzhou Huanyu Vision Technology Co., Ltd
 Hunan HKT Electronic Technology Co., Ltd
+Spectrum Camera Solutions
+Debix Technology Inc
+Tikmany Telesystems Pvt Ltd
+Hexing Electrical Co.,Ltd.
+Yancheng Ruisuan Electronic Technology Co.,Ltd.
 Manufacturing System Insights, Inc.
 Ticom Geomatics, Inc.
 Atomic Rules LLC
@@ -32644,6 +32794,7 @@ Shenzhen Taike industrial automation company,Ltd
 Arrcus, Inc
 Synertau LLC
 C2 Microsystems, Inc.
+nFore Technology Co.,Ltd.
 Lite-On Network Communication (Dongguan) Limited
 Aisai Communication Technology Co., Ltd.
 MilDef AB
@@ -32999,7 +33150,6 @@ emicrotec
 Massive Beams GmbH
 CowManager
 INTEGRA Metering AG
-Hefei BOE Vision-electronic Technology Co.,Ltd.
 Ivostud GmbH
 Guangzhou Panyu Juda Car Audio Equipment Co.,Ltd
 clover Co,.Ltd
@@ -33023,7 +33173,7 @@ Melisono AB
 Shenzhen kstar Science & Technology Co., Ltd
 Autovision Technology Inc.
 ACCE Technology Corp.
-Labs Network Industrie 4. 0 e.V.
+University of Stuttgart
 ThinkRF Inc.
 CloudSimple, Inc.
 Proficium, LLC
@@ -33350,6 +33500,7 @@ PEAK-System Technik
 NGD Systems, Inc.
 Thundercomm Technology Co., Ltd
 Sourcefire, Inc
+Shenzhen Geekbuy E-commerce Co., Ltd.
 Xcellen
 Leopold Kostal GmbH &Co. KG
 Irz Automation Technologies Ltd
