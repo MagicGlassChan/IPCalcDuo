@@ -43,8 +43,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          # gh release view 在发布不存在时会以非零状态退出，不能让它中止步骤。
-          $PSNativeCommandUseErrorActionPreference = $false
           $manifest = Get-Content -LiteralPath 'assets/geo/manifest.json' -Raw -Encoding UTF8 | ConvertFrom-Json
           $html = [IO.File]::ReadAllText((Resolve-Path 'assets/index.html'), [Text.Encoding]::UTF8)
           $match = [regex]::Match($html, 'IPCalcDuo v(\d+\.\d+\.\d+)')
@@ -53,8 +51,19 @@ jobs:
           $tag = 'geo-' + $manifest.version
           $versionName = $appVersion + '+geo.' + $manifest.version
           $versionCode = 1000 + [int]$env:GITHUB_RUN_NUMBER
-          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null | Out-Null
-          if ($LASTEXITCODE -eq 0) {
+          $releaseExists = $false
+          try {
+            $releaseUri = 'https://api.github.com/repos/' + $env:GITHUB_REPOSITORY +
+              '/releases/tags/' + [uri]::EscapeDataString($tag)
+            Invoke-RestMethod -Uri $releaseUri -Headers @{
+              Authorization = 'Bearer ' + $env:GH_TOKEN
+              Accept = 'application/vnd.github+json'
+            } | Out-Null
+            $releaseExists = $true
+          } catch {
+            if ($_.Exception.Response.StatusCode.value__ -ne 404) { throw }
+          }
+          if ($releaseExists) {
             Write-Output "GeoLite $($manifest.version) is already released; skipping."
             Add-Content -LiteralPath $env:GITHUB_ENV -Value 'RELEASE_ENABLED=false' -Encoding utf8
             return
