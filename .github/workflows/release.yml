@@ -88,8 +88,23 @@ jobs:
         if: env.RELEASE_ENABLED == 'true'
         run: |
           if (-not $env:ANDROID_HOME) { throw 'ANDROID_HOME is not set on the runner' }
-          sdkmanager --install 'platforms;android-34' 'build-tools;34.0.0'
+          $platform = Join-Path $env:ANDROID_HOME 'platforms\android-34\android.jar'
+          $buildTools = Join-Path $env:ANDROID_HOME 'build-tools\34.0.0'
+          if ((Test-Path -LiteralPath $platform) -and
+              (Test-Path -LiteralPath (Join-Path $buildTools 'aapt2.exe'))) {
+            Write-Output 'Android SDK 34 components are already installed.'
+            return
+          }
+          $sdkmanager = Get-ChildItem -LiteralPath (Join-Path $env:ANDROID_HOME 'cmdline-tools') `
+            -Filter 'sdkmanager.bat' -Recurse -File -ErrorAction SilentlyContinue |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $sdkmanager) { throw 'sdkmanager not found under ANDROID_HOME' }
+          & $sdkmanager --install 'platforms;android-34' 'build-tools;34.0.0'
           if ($LASTEXITCODE -ne 0) { throw 'sdkmanager failed' }
+          if (-not (Test-Path -LiteralPath $platform) -or
+              -not (Test-Path -LiteralPath (Join-Path $buildTools 'aapt2.exe'))) {
+            throw 'Android SDK 34 components are still missing'
+          }
 
       - name: Decode signing key into the temporary runner directory
         if: env.RELEASE_ENABLED == 'true'
