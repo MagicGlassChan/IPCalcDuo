@@ -39,8 +39,12 @@ jobs:
 
       - name: Determine release metadata and skip duplicate data
         id: metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
+          # gh release view 在发布不存在时会以非零状态退出，不能让它中止步骤。
+          $PSNativeCommandUseErrorActionPreference = $false
           $manifest = Get-Content -LiteralPath 'assets/geo/manifest.json' -Raw -Encoding UTF8 | ConvertFrom-Json
           $html = [IO.File]::ReadAllText((Resolve-Path 'assets/index.html'), [Text.Encoding]::UTF8)
           $match = [regex]::Match($html, 'IPCalcDuo v(\d+\.\d+\.\d+)')
