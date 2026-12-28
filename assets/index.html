@@ -34,8 +34,8 @@ header .ver{font-size:11px;color:var(--dim2);margin-left:auto;flex:none}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
 .field label b{color:var(--cyan);font-weight:600}
-input[type=text]{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:11px;color:var(--txt);font-size:17px;padding:12px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;outline:none;transition:border-color .15s}
-input[type=text]:focus{border-color:var(--cyan)}
+input[type=text],input[type=search]{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:11px;color:var(--txt);font-size:17px;padding:12px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;outline:none;transition:border-color .15s;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,input[type=search]:focus{border-color:var(--cyan)}
 input.err{border-color:var(--red) !important}
 .hint{font-size:11px;color:var(--dim2);margin-top:5px;min-height:14px}
 .hint.err{color:var(--red)}
@@ -138,6 +138,41 @@ input[type=number]:focus{border-color:var(--cyan)}
 #convGrid .item{text-align:center}
 #convGrid .item .k{font-size:12px;margin-bottom:5px}
 #convGrid .item .v{font-size:16px}
+
+/* ---------- AWG 速查 ---------- */
+#toolSwitch{gap:3px}
+#toolSwitch div{min-height:40px;padding:8px 2px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12.5px}
+#toolAwg .card > h2{margin-bottom:10px}
+.awg-field{margin-bottom:0}
+.awg-field label{margin-bottom:5px}
+.awg-field label b{color:var(--dim2);font-weight:400}
+.awg-field input{height:44px;padding:10px 12px;font-size:16px}
+.awg-field input::placeholder{color:var(--dim2);opacity:.85}
+.awg-chips{margin-top:8px;gap:6px}
+.awg-chips .chip{padding:8px 10px;font-size:12px;line-height:1.35;border-radius:9px}
+.awg-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 2px 6px;font-size:11px;color:var(--dim2)}
+.awg-meta-r{display:flex;align-items:center;gap:10px;flex:none}
+.awg-reset{background:none;border:0;padding:0;font:inherit;color:var(--cyan);font-weight:600;cursor:pointer}
+.awg-scroll{max-height:min(58vh,440px);scrollbar-width:thin;scrollbar-color:#33486B transparent}
+.awg-scroll::-webkit-scrollbar{width:8px;height:8px}
+.awg-scroll::-webkit-scrollbar-thumb{background:#33486B;border-radius:8px}
+.awg-scroll::-webkit-scrollbar-track{background:transparent}
+.awg-table{table-layout:fixed}
+.awg-table th{padding:9px 9px;background:var(--card);white-space:nowrap;z-index:1}
+.awg-table th:first-child{width:30%;color:var(--cyan)}
+.awg-table th:nth-child(2){width:31%}
+.awg-table th:nth-child(3){width:39%}
+.awg-table th .u{display:block;font-size:9.5px;font-weight:400;color:var(--dim2);margin-top:1px}
+.awg-table th:nth-child(n+2),.awg-table td:nth-child(n+2){text-align:right}
+.awg-table td{height:42px;padding:8px 9px;font-size:13px;font-variant-numeric:tabular-nums;cursor:pointer}
+.awg-table tbody tr:nth-child(even) td{background:rgba(255,255,255,.016)}
+.awg-table tbody tr:hover td,.awg-table tbody tr:focus-visible td{background:rgba(34,211,238,.06);outline:none}
+.awg-table tbody tr:active td{background:rgba(34,211,238,.11)}
+.awg-table td.awg-name{font-weight:700;white-space:nowrap}
+.awg-table td.awg-amp{color:var(--amber);font-weight:700}
+.awg-table td.awg-empty{height:auto;padding:28px 10px;text-align:center;color:var(--dim);font-family:inherit;font-size:12.5px;font-weight:400;cursor:default}
+.awg-table td.awg-empty span{display:block;color:var(--dim2);font-size:11.5px;margin-top:4px}
+.awg-note{line-height:1.75}
 </style>
 </head>
 <body>
@@ -146,7 +181,7 @@ input[type=number]:focus{border-color:var(--cyan)}
 <header>
   <div class="logo">IP</div>
   <h1>IPCalcDuo</h1>
-  <div class="ver">IPv4·IPv6·工具 · v1.9.0</div>
+  <div class="ver">IPv4·IPv6·工具 · v1.10.0</div>
 </header>
 
 <div class="tabs">
@@ -266,6 +301,7 @@ input[type=number]:focus{border-color:var(--cyan)}
 <div class="seg-switch" id="toolSwitch" style="margin-bottom:14px">
   <div class="on" data-t="conv">单位换算</div>
   <div data-t="mac">MAC 查询</div>
+  <div data-t="awg">AWG 速查</div>
   <div data-t="diag">网络诊断</div>
 </div>
 
@@ -326,6 +362,34 @@ input[type=number]:focus{border-color:var(--cyan)}
 
 </div><!-- /toolMac -->
 
+<div id="toolAwg" style="display:none">
+
+<!-- ═══════════ AWG 线规速查 ═══════════ -->
+<div class="card">
+  <h2><span class="dot" style="background:var(--amber)"></span>AWG 线规速查<span class="right">单根铜线 · 自由空气</span></h2>
+  <div class="field awg-field">
+    <label for="awgQ">筛选 <b>（12=AWG · 32A=电流 · 2.08=mm²）</b></label>
+    <input type="search" id="awgQ" placeholder="如 12、2.08、32A" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <div class="chips awg-chips" id="awgRanges" role="group" aria-label="按电流上限筛选"></div>
+  <div class="awg-meta">
+    <span id="awgCount">共 30 档</span>
+    <span class="awg-meta-r"><button type="button" class="awg-reset" id="awgReset" style="display:none">重置筛选</button><span>点击行复制</span></span>
+  </div>
+  <div class="scroll awg-scroll">
+    <table class="awg-table">
+      <thead><tr><th>AWG</th><th>截面积<span class="u">mm²</span></th><th>电流上限<span class="u">A</span></th></tr></thead>
+      <tbody id="awgBody"></tbody>
+    </table>
+  </div>
+  <div class="note awg-note">
+    <b>口径说明：</b>电流为单根铜线在自由空气中、非成束的机箱布线经验上限（Handbook of Electronic Tables and Formulas / PowerStream），不是熔断电流，也不是选型保证。实际载流量受绝缘耐温、环境温度、成束或穿管、端子温升、压降及保护配合影响；市电与建筑布线须按 NEC、IEC/GB 及当地规范由专业人员确定。<br>
+    <b>截面积：</b>按 ASTM B258 实心导体直径计算，仅指导体截面，不含绝缘层与绞合间隙。
+  </div>
+</div>
+
+</div><!-- /toolAwg -->
+
 <div id="toolDiag" style="display:none">
 
 <!-- ═══════════ 网络诊断 ═══════════ -->
@@ -352,7 +416,7 @@ input[type=number]:focus{border-color:var(--cyan)}
 
 </div><!-- /pageTools -->
 
-<footer><span id="footerText">IPCalcDuo v1.9.0 · 作者 MagicGlassChan<br>不主动上传输入或历史；GeoLite 更新仅连接 GitHub，诊断使用系统 DNS 并仅探测输入目标<br>历史记录保存在本机，可能随系统备份或换机迁移<br>This product includes GeoLite Data created by MaxMind, available from https://www.maxmind.com · CC BY-SA 4.0</span><br><span id="geoUpdateStatus" class="geo-update">GeoLite 数据状态读取中…</span></footer>
+<footer><span id="footerText">IPCalcDuo v1.10.0 · 作者 MagicGlassChan<br>不主动上传输入或历史；GeoLite 更新仅连接 GitHub，诊断使用系统 DNS 并仅探测输入目标<br>历史记录保存在本机，可能随系统备份或换机迁移<br>This product includes GeoLite Data created by MaxMind, available from https://www.maxmind.com · CC BY-SA 4.0</span><br><span id="geoUpdateStatus" class="geo-update">GeoLite 数据状态读取中…</span></footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1458,6 +1522,102 @@ $('btnPingInf').onclick = () => diagStart('pinginf');
 $('btnTrace').onclick = () => diagStart('trace');
 $('btnCancel').onclick = () => { if(window.Android && window.Android.diagCancel) window.Android.diagCancel(); };
 
+/* ═══════════════ AWG 线规 / 截面积 / 电流上限速查 ═══════════════ */
+/* 电流口径：PowerStream / Handbook of Electronic Tables and Formulas 的机箱布线（chassis wiring）参考上限，
+   条件为单根铜线、自由空气、非成束。截面积按 ASTM B258 实心导体公式计算；AWG 1–30，按 30 → 1 倒序展示。 */
+function awgAreaText(a){
+  return a >= 1 ? a.toFixed(2) : a >= 0.1 ? a.toFixed(3) : a.toFixed(4);
+}
+const AWG_ROWS = [
+  ['30', 0.86], ['29', 1.2], ['28', 1.4], ['27', 1.7], ['26', 2.2],
+  ['25', 2.7], ['24', 3.5], ['23', 4.7], ['22', 7], ['21', 9],
+  ['20', 11], ['19', 14], ['18', 16], ['17', 19], ['16', 22],
+  ['15', 28], ['14', 32], ['13', 35], ['12', 41], ['11', 47],
+  ['10', 55], ['9', 64], ['8', 73], ['7', 89], ['6', 101],
+  ['5', 118], ['4', 135], ['3', 158], ['2', 181], ['1', 211],
+].map(([awg, amp]) => {
+  const d = 0.127 * Math.pow(92, (36 - Number(awg)) / 39);
+  const mm2 = Math.PI * d * d / 4;
+  return {awg, amp, mm2, area: awgAreaText(mm2)};
+});
+const AWG_BANDS = [
+  ['all', '全部'], ['high', '≥100 A'], ['mid', '10–99 A'], ['low', '<10 A'],
+];
+const awgState = {band: 'all'};
+const awgBandOf = amp => amp >= 100 ? 'high' : amp >= 10 ? 'mid' : 'low';
+function awgNormQuery(s){ return String(s || '').trim().toLowerCase().replace(/\s+/g, ''); }
+function awgMatch(row, q){
+  if(!q) return true;
+  const amp = String(row.amp);
+  let m = q.match(/^(\d+(?:\.\d+)?)a$/);                       /* 32A：按电流上限查 */
+  if(m){
+    if(AWG_ROWS.some(r => String(r.amp) === m[1])) return amp === m[1];
+    return amp.startsWith(m[1]);
+  }
+  m = q.match(/^(\d+(?:\.\d+)?)(?:mm2|mm²|mm)$/);             /* 2.08mm²：按截面积查 */
+  if(m){
+    if(AWG_ROWS.some(r => r.area === m[1])) return row.area === m[1];
+    return row.area.startsWith(m[1]);
+  }
+  const token = q.replace(/^awg/, '').replace(/awg$/, '');
+  if(/^\d+$/.test(token)) return row.awg === token;            /* 12 / awg12：纯数字只按 AWG 精确匹配 */
+  if(row.awg === q) return true;
+  const areaExact = AWG_ROWS.some(r => r.area === q), ampExact = AWG_ROWS.some(r => String(r.amp) === q);
+  if(areaExact || ampExact) return row.area === q || String(row.amp) === q;
+  return row.area.startsWith(q) || String(row.amp).startsWith(q);
+}
+function renderAwg(){
+  const q = awgNormQuery($('awgQ').value);
+  const body = $('awgBody'); body.innerHTML = '';
+  const rows = AWG_ROWS.filter(r => (awgState.band === 'all' || awgBandOf(r.amp) === awgState.band) && awgMatch(r, q));
+  const filtered = q !== '' || awgState.band !== 'all';
+  $('awgCount').textContent = filtered ? '显示 ' + rows.length + ' / ' + AWG_ROWS.length + ' 档' : '共 ' + AWG_ROWS.length + ' 档';
+  $('awgReset').style.display = filtered ? 'inline' : 'none';
+  if(rows.length === 0){
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 3; td.className = 'awg-empty';
+    td.textContent = '没有匹配的规格';
+    const hint = document.createElement('span'); hint.textContent = '换个 AWG / 数值，或点“重置筛选”';
+    td.appendChild(hint);
+    tr.appendChild(td); body.appendChild(tr);
+    body.closest('.awg-scroll').scrollTop = 0;
+    return;
+  }
+  for(const row of rows){
+    const amp = String(row.amp);
+    const tr = document.createElement('tr');
+    tr.tabIndex = 0;
+    tr.title = '点击复制该行';
+    const c1 = document.createElement('td'); c1.className = 'awg-name'; c1.textContent = row.awg;
+    const c2 = document.createElement('td'); c2.textContent = row.area;
+    const c3 = document.createElement('td'); c3.className = 'awg-amp'; c3.textContent = amp;
+    const copyRow = () => copyText(row.awg + ' AWG · ' + row.area + ' mm² · ' + amp + ' A');
+    tr.onclick = copyRow;
+    tr.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); copyRow(); } };
+    tr.append(c1, c2, c3);
+    body.appendChild(tr);
+  }
+  body.closest('.awg-scroll').scrollTop = 0;
+}
+for(const [key, label] of AWG_BANDS){
+  const s = document.createElement('span');
+  s.className = 'chip' + (key === 'all' ? ' on' : '');
+  s.textContent = label; s.dataset.band = key;
+  s.onclick = () => {
+    awgState.band = key;
+    document.querySelectorAll('#awgRanges .chip').forEach(c => c.classList.toggle('on', c.dataset.band === key));
+    renderAwg();
+  };
+  $('awgRanges').appendChild(s);
+}
+['input', 'search'].forEach(ev => $('awgQ').addEventListener(ev, renderAwg));
+$('awgReset').onclick = () => {
+  $('awgQ').value = '';
+  awgState.band = 'all';
+  document.querySelectorAll('#awgRanges .chip').forEach(c => c.classList.toggle('on', c.dataset.band === 'all'));
+  renderAwg();
+};
+
 /* 小工具页：子页签切换 */
 document.querySelectorAll('#toolSwitch div').forEach(el => {
   el.onclick = () => {
@@ -1466,6 +1626,7 @@ document.querySelectorAll('#toolSwitch div').forEach(el => {
     const t = el.dataset.t;
     $('toolConv').style.display = t === 'conv' ? 'block' : 'none';
     $('toolMac').style.display = t === 'mac' ? 'block' : 'none';
+    $('toolAwg').style.display = t === 'awg' ? 'block' : 'none';
     $('toolDiag').style.display = t === 'diag' ? 'block' : 'none';
     window.scrollTo({top: 0});
   };
@@ -1567,6 +1728,7 @@ renderConv();
 renderHist6();
 renderConvHist();
 renderHistM();
+renderAwg();
 $('geoUpdateStatus').onclick = requestGeoUpdate;
 if(window.Android && window.Android.geoDataInfo){
   try{ geoUpdateInfo(JSON.parse(window.Android.geoDataInfo())); }catch(e){ $('geoUpdateStatus').textContent = 'GeoLite 数据 · 点击检查更新'; }

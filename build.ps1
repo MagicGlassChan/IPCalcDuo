@@ -9,8 +9,8 @@
 # ============================================================
 param(
     [switch]$SkipGeoUpdate,
-    [string]$VersionName = '1.9.0',
-    [int]$VersionCode = 9
+    [string]$VersionName = '1.10.0',
+    [int]$VersionCode = 10
 )
 $ErrorActionPreference = 'Stop'
 
