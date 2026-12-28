@@ -27,8 +27,9 @@ China region/city and ASN fields retained. The generated data package is not an
 original MaxMind MMDB file and is not affiliated with MaxMind or P3TERX.
 The project code license does not replace the applicable GeoLite data terms.
 Each rolling GitHub Release includes the exact GeoLite manifest and checksums.
-Only the newest three rolling releases are retained; no older GeoLite-based
-rolling release is intentionally kept available by the automation.
+Only the newest three published releases (rolling or versioned) are retained;
+no older GeoLite-based release is intentionally kept available by the
+automation.
 
 OUI data
 --------

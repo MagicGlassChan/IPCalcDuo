@@ -72,7 +72,7 @@ python scripts/update_ouidata.py --dest assets --check
 1. 下载并校验最新 GeoLite；若该数据版本已经发布则停止，不制造重复 Release。
 2. 构建桌面 HTML 和使用固定发布证书的 APK，校验 v2+v3 签名、证书指纹和 APK 结构。
 3. 发布 `geo-<数据版本>`，附带 APK、桌面 HTML、完整 GeoLite manifest 和 `SHA256SUMS.txt`。
-4. 只保留当前及最近两个历史 `geo-*` Release，共 3 个，并清理更早 Release 对应标签。
+4. 清理全部非草稿 Release（含 `geo-*` 滚动发布与 `v*` 版本发布），只保留最新 3 个并清理旧标签。
 
 ### 需要设置的 Secrets
 

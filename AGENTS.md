@@ -17,7 +17,7 @@
 - Python 脚本仅用标准库；`build.ps1` 手工调用 Android build-tools 34.0.0（aapt2/javac/d8/zipalign/apksigner）+ `platforms/android-34/android.jar` + JDK 17，不支持 Gradle。`ANDROID_HOME`/`JAVA_HOME` 未设时回落到 `..\.temp\tools\android-sdk` 和 `..\.temp\tools\jdk17`。项目/SDK/JDK 路径必须是 ASCII（脚本用短路径转换，中文路径直接报错）。
 - 签名材料不自带：`IPCALCDUO_KEYSTORE`、`IPCALCDUO_KSPASS`、`IPCALCDUO_CERT_SHA256` 均必填；可选 `IPCALCDUO_KEYPASS`（默认同 KSPASS）、`IPCALCDUO_ALIAS`（默认 `ipcalc`）。不要把密钥或口令写入仓库/日志。Actions 只用 `IPCALCDUO_KEYSTORE_BASE64` 与 `IPCALCDUO_KSPASS` 两个 Secrets。
 - `build.ps1` 自行修补 Windows 下 aapt2 产生的反斜杠 ZIP 条目，并校验 `resources.arsc` 为 STORED、v2+v3 签名和 zipalign；不要移除这些步骤。`*.apk` 与桌面 HTML 是 gitignore 产物。
-- `.github/workflows/release.yml` 每周二 03:33 UTC 发布新 GeoLite 数据对应的 `geo-*` Release，成功后仅保留最新 3 个并清理旧标签；不要扩大清理范围到其他 Release。
+- `.github/workflows/release.yml` 每周二 03:33 UTC 发布新 GeoLite 数据对应的 `geo-*` Release，成功后仅保留最新 3 个非草稿 Release（含 `geo-*` 与版本 Release，如 `v*`）并清理旧标签；草稿不清理。
 
 ## 改动约束
 - 默认版本号有三处需同步：`build.ps1` 的 `$VersionName`/`$VersionCode`、`assets/index.html` 的 `.ver` 文案和 `#footerText`（后者是 `gen-desktop.py` 的版本来源）。滚动构建可用 `-VersionName`/`-VersionCode` 临时覆盖，不必改页面版本。`AndroidManifest.xml` 不含 versionName/Code。

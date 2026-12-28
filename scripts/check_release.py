@@ -49,6 +49,7 @@ def check_text_and_versions():
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     require("cron: '33 3 * * 2'" in release, "滚动发布 cron 不是每周二 03:33 UTC")
     require("Select-Object -Skip 3" in release and "--cleanup-tag" in release, "滚动发布未保留最新 3 个")
+    require("Where-Object { -not $_.isDraft } |" in release, "滚动清理未覆盖全部非草稿 Release")
     require("secrets.IPCALCDUO_KEYSTORE_BASE64" in release and "secrets.IPCALCDUO_KSPASS" in release,
             "发布工作流缺少签名 Secret 引用")
     print("文本、版本、锚点与安全渲染检查通过")
