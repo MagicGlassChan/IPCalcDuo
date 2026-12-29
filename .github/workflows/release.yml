@@ -142,8 +142,8 @@ jobs:
           New-Item -ItemType Directory -Path 'dist' -Force | Out-Null
           $apk = 'IPCalcDuo_v' + $env:RELEASE_VERSION_NAME + '.apk'
           $desktop = 'IPCalcDuo_电脑版_v' + $env:APP_VERSION + '.html'
-          $apkOut = 'IPCalcDuo_' + $env:RELEASE_TAG + '.apk'
-          $desktopOut = 'IPCalcDuo_Desktop_' + $env:RELEASE_TAG + '.html'
+          $apkOut = 'IPCalcDuo_v' + $env:RELEASE_VERSION_NAME + '.apk'
+          $desktopOut = 'IPCalcDuo_Desktop_v' + $env:RELEASE_VERSION_NAME + '.html'
           Copy-Item -LiteralPath $apk -Destination (Join-Path 'dist' $apkOut)
           Copy-Item -LiteralPath $desktop -Destination (Join-Path 'dist' $desktopOut)
           Copy-Item -LiteralPath 'assets/geo/manifest.json' -Destination 'dist/geodata-manifest.json'
